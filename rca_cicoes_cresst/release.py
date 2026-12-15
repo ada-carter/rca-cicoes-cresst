@@ -2,16 +2,15 @@
 """Package built products into a versioned release (docs/spec.md sections 7 and 10).
 
 Copies product files from a build directory into <data-dir>/releases/vYYYY.MM.N/<product>/<level>.<ext>,
-stamps each with its release, and writes manifest.json, build_report.json, annotations.csv, the
-ledger and adjustments snapshots and RELEASE_NOTES.md. Updates catalog.json, moves CHANGELOG.md's
+stamps each with its release, copies each product's recommended level to <product>/recommended.<ext>, and
+writes manifest.json, build_report.json, annotations.csv, the ledger and adjustments snapshots and
+RELEASE_NOTES.md. Updates catalog.json, moves CHANGELOG.md's
 Unreleased section under the version, and tags the build commit. Builds nothing; upload with
 `sync-cresst --release vYYYY.MM.N --apply`.
 
 Usage:
     release-cresst v2026.11.0 --from data/build
-    release-cresst v2026.10 --legacy-from data/cresst-easy-one-rca   # migrate the 2026-10-23 flat build
 """
-import hashlib
 import json
 import re
 import shutil
@@ -51,11 +50,6 @@ PRODUCT_FILE = re.compile(
     rf"^(?P<site>.+?)_(?P<kind>profiles|fixed)_\d{{8}}_\d{{8}}(?:_(?P<freq>[^_]+))?_(?P<level>{LEVEL})"
     rf"(?P<binned>_binned_\d+h)?\.(?P<ext>zarr|nc)$"
 )
-# the 2026-10-23 flat build: _qf49_HITL is hitl, _qf49_HITL_phadv is hitl plus advanced pH
-LEGACY_FILE = re.compile(
-    r"^(?P<site>.+?)_(?P<kind>profiles|fixed)_\d{8}_\d{8}(?:_(?P<freq>[^_]+))?_qf49_HITL(?P<phadv>_phadv)?"
-    r"(?P<binned>_binned_\d+h)?\.(?P<ext>zarr|nc)$"
-)
 CHANGELOG_TEMPLATE = "## [Unreleased]\n\n### Highlights\n\n"
 
 
@@ -64,15 +58,15 @@ def version_key(version: str) -> tuple[int, ...]:
     return tuple(int(n) for n in version[1:].split("."))
 
 
-def find_products(build_dir: Path, legacy: bool = False) -> dict[tuple[str, str], dict]:
+def find_products(build_dir: Path) -> dict[tuple[str, str], dict]:
     """(product, level) -> product record with its files by extension."""
     products: dict[tuple[str, str], dict] = {}
     for path in sorted(build_dir.iterdir()):
-        m = (LEGACY_FILE if legacy else PRODUCT_FILE).match(path.name)
+        m = PRODUCT_FILE.match(path.name)
         if not m:
             continue
         g = m.groupdict()
-        level = ("advanced" if g["phadv"] else "hitl") if legacy else g["level"]
+        level = g["level"]
         if g["kind"] == "fixed":
             product, kind = f"{g['site']}_fixed_{g['freq']}", "fixed"
         else:
@@ -188,18 +182,6 @@ def annotations_table(subsites: list[str], ledger: pd.DataFrame, raw: dict[str, 
 
 def git(*args: str) -> str:
     return subprocess.run(["git", "-C", str(REPO_ROOT), *args], capture_output=True, text=True, check=True).stdout
-
-
-def legacy_commit(ledger_sha1: str) -> str:
-    """The commit whose ledger.csv has this fingerprint (products record the first 10 hex of its SHA-1)."""
-    for h in git("log", "--format=%H", "--", f"annotations/{LEDGER_FILE}").split():
-        if hashlib.sha1(git_bytes(h, f"annotations/{LEDGER_FILE}")).hexdigest()[:10] == ledger_sha1:
-            return h
-    raise click.ClickException(f"no commit has a ledger with sha1 {ledger_sha1}")
-
-
-def git_bytes(commit: str, path: str) -> bytes:
-    return subprocess.run(["git", "-C", str(REPO_ROOT), "show", f"{commit}:{path}"], capture_output=True, check=True).stdout
 
 
 def unreleased(text: str) -> str:
@@ -335,23 +317,17 @@ Released {manifest['date']}. Specification version {manifest['spec_version']}, b
 
 @click.command()
 @click.argument("version")
-@click.option("--from", "build_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
-              help="Directory of products built with the current naming (<site>_..._<level>.<ext>).")
-@click.option("--legacy-from", "legacy_dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
-              help="Migrate the 2026-10-23 flat build (_qf49_HITL, _qf49_HITL_phadv) instead.")
+@click.option("--from", "build_dir", required=True, type=click.Path(exists=True, file_okay=False, path_type=Path),
+              help="Directory of built products (<site>_..._<level>.<ext>).")
 @click.option("--data-dir", default=DEFAULT_DATA_DIR, show_default=True, type=click.Path(path_type=Path),
               help="Local mirror of the bucket prefix; the release goes to <data-dir>/releases/<version>.")
 @click.option("--changelog", default=CHANGELOG, show_default=True, type=click.Path(exists=True, path_type=Path))
 @click.option("--allow-dirty", is_flag=True, help="Package products built from uncommitted code (no git tag).")
 @click.option("--no-tag", is_flag=True, help="Don't create the git tag.")
-def main(version: str, build_dir: Path | None, legacy_dir: Path | None, data_dir: Path, changelog: Path,
-         allow_dirty: bool, no_tag: bool) -> None:
+def main(version: str, build_dir: Path, data_dir: Path, changelog: Path, allow_dirty: bool, no_tag: bool) -> None:
     """Package built products as release VERSION (vYYYY.MM.N)."""
-    if not (VERSION.match(version) or legacy_dir):
+    if not VERSION.match(version):
         raise click.UsageError("VERSION must be vYYYY.MM.N, e.g. v2026.11.0")
-    if (build_dir is None) == (legacy_dir is None):
-        raise click.UsageError("Give exactly one of --from or --legacy-from.")
-    legacy = legacy_dir is not None
     release_dir = data_dir / "releases" / version
     catalog_path = data_dir / "catalog.json"
     catalog = (json.loads(catalog_path.read_text()) if catalog_path.exists()
@@ -362,61 +338,52 @@ def main(version: str, build_dir: Path | None, legacy_dir: Path | None, data_dir
     previous = max((r["id"] for r in catalog["releases"] if version_key(r["id"]) < version_key(version)),
                    key=version_key, default=None)
 
-    products = find_products(legacy_dir or build_dir, legacy)
+    products = find_products(build_dir)
     if not products:
-        raise click.ClickException(f"no product files in {legacy_dir or build_dir}")
+        raise click.ClickException(f"no product files in {build_dir}")
     opened = {key: open_product(rec["sources"].get("zarr") or rec["sources"]["nc"]) for key, rec in products.items()}
     date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    if legacy:
-        shas = {ds.attrs["hitl_ledger_sha1"] for ds in opened.values()}
-        if len(shas) != 1:
-            raise click.ClickException(f"legacy products used different ledgers: {shas}")
-        commit, spec_version, changelog_text = legacy_commit(shas.pop()), "0.1", None
-        date = git("show", "-s", "--format=%cs", commit).strip()  # the build ran from this commit that day
-        ledger = pd.read_csv(StringIO(git_bytes(commit, f"annotations/{LEDGER_FILE}").decode()))
-        adjustments_text = git_bytes(commit, "config/adjustments.csv").decode()
-        raw = {}
-        for s in read_sites()["refdes"].str[:8].unique():
-            try:
-                raw[s] = git_bytes(commit, f"annotations/{RAW_DIR}/{s}.csv").decode()
-            except subprocess.CalledProcessError:
-                pass
-    else:
-        commit, spec_version = git_commit(), SPEC_VERSION
-        changelog_text = changelog.read_text()
-        body = unreleased(changelog_text)
-        built = {ds.attrs.get("git_commit") for ds in opened.values()}
-        if not allow_dirty and (commit.endswith("-dirty") or built != {commit}):
-            raise click.ClickException(f"products built from {sorted(map(str, built))}, HEAD is {commit}: commit and "
-                                       "rebuild, or pass --allow-dirty")
-        if not (no_tag or allow_dirty) and git("tag", "--list", version).strip():
-            raise click.ClickException(f"git tag {version} already exists")
-        for (product, level), ds in opened.items():
-            if ds.attrs.get("qc_level") != level:
-                raise click.ClickException(f"{product} {level}: file says qc_level={ds.attrs.get('qc_level')}")
-        ledger = read_ledger()
-        adjustments_text = ADJUSTMENTS_FILE.read_text()
-        raw = {p.stem: p.read_text() for p in (Path(ANNOTATIONS_DIR) / RAW_DIR).glob("*.csv") if p.stem.isupper()}
+    commit = git_commit()
+    changelog_text = changelog.read_text()
+    body = unreleased(changelog_text)
+    built = {ds.attrs.get("git_commit") for ds in opened.values()}
+    if not allow_dirty and (commit.endswith("-dirty") or built != {commit}):
+        raise click.ClickException(f"products built from {sorted(map(str, built))}, HEAD is {commit}: commit and "
+                                   "rebuild, or pass --allow-dirty")
+    if not (no_tag or allow_dirty) and git("tag", "--list", version).strip():
+        raise click.ClickException(f"git tag {version} already exists")
+    for (product, level), ds in opened.items():
+        if ds.attrs.get("qc_level") != level:
+            raise click.ClickException(f"{product} {level}: file says qc_level={ds.attrs.get('qc_level')}")
+    ledger = read_ledger()
+    adjustments_text = ADJUSTMENTS_FILE.read_text()
+    raw = {p.stem: p.read_text() for p in (Path(ANNOTATIONS_DIR) / RAW_DIR).glob("*.csv") if p.stem.isupper()}
 
     staging = release_dir.with_name(f"{version}.partial")
     if staging.exists():
         shutil.rmtree(staging)
-    attrs = {"release": version, "spec_version": spec_version}
+    attrs = {"release": version, "spec_version": SPEC_VERSION}
     for (product, level), rec in sorted(products.items()):
         for ext, src in sorted(rec["sources"].items()):
             dst = staging / product / f"{level}.{ext}"
             logger.info(f"{src.name} -> {dst.relative_to(data_dir)}")
             stamp(src, dst, attrs)
         rec["release_path"] = staging / product / f"{level}.{'zarr' if 'zarr' in rec['sources'] else 'nc'}"
-
     recommended = recommended_levels(products)
-    manifest = {"release": version, "date": date, "spec_version": spec_version, "git_commit": commit,
+    for product, level in sorted(recommended.items()):  # same file name on every product (R38)
+        for ext in products[(product, level)]["sources"]:
+            src, dst = staging / product / f"{level}.{ext}", staging / product / f"recommended.{ext}"
+            logger.info(f"{src.relative_to(data_dir)} -> {dst.name}")
+            if ext == "zarr":
+                shutil.copytree(src, dst)
+            else:
+                shutil.copy2(src, dst)
+
+    manifest = {"release": version, "date": date, "spec_version": SPEC_VERSION, "git_commit": commit,
                 "base_url": f"s3://{BUCKET}/releases/{version}/",
                 "products": [manifest_entry(rec, opened[key], recommended[key[0]] == key[1])
                              for key, rec in sorted(products.items())]}
-    for entry in manifest["products"]:
-        entry["spec_version"] = entry["spec_version"] or spec_version
     (staging / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
     (staging / LEDGER_FILE).write_text(ledger.to_csv(index=False))
@@ -441,21 +408,18 @@ def main(version: str, build_dir: Path | None, legacy_dir: Path | None, data_dir
         "extents": extents_diff(json.loads(prev_manifest) if prev_manifest else None, manifest),
         "report": report_diff(rows),
     }
-    body = ("### Highlights\n\n- Migrated the 2026-10-23 build (spec 0.1) into the versioned layout.\n"
-            if legacy else body)
     (staging / "RELEASE_NOTES.md").write_text(release_notes(manifest, previous, body, diffs))
     staging.rename(release_dir)
 
     catalog["releases"] = sorted([*catalog["releases"], {"id": version, "date": date, "git_commit": commit,
-                                                         "spec_version": spec_version}],
+                                                         "spec_version": SPEC_VERSION}],
                                  key=lambda r: version_key(r["id"]), reverse=True)
     catalog["latest"] = catalog["releases"][0]["id"]
     catalog_path.write_text(json.dumps(catalog, indent=2) + "\n")
-    if changelog_text is not None:
-        changelog.write_text(release_changelog(changelog_text, version, date))
+    changelog.write_text(release_changelog(changelog_text, version, date))
     shutil.copy(changelog, data_dir / "CHANGELOG.md")
 
-    if legacy or no_tag or allow_dirty:
+    if no_tag or allow_dirty:
         logger.info("no git tag created")
     else:
         git("tag", "-a", version, "-m", f"RCA-CRESST release {version}", commit)

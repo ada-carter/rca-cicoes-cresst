@@ -238,6 +238,8 @@ s3://rca-advanced-qaqc/cresst-easy-one-rca/
     ledger.csv, adjustments.csv   the decision files the release was built with
     <product>/<level>.zarr
     <product>/<level>.nc
+    <product>/recommended.zarr    a copy of the product's recommended level (R38)
+    <product>/recommended.nc
 ```
 
 - **R26.** `<product>` names (section 2) carry no dates and stay the same across releases. Time
@@ -337,8 +339,10 @@ of the OOI source streams and describe that stream, not the product. See section
   `{"latest": "v2026.11.0", "releases": [{"id": "v2026.11.0", "date": "2026-11-30", "git_commit": "<40 hex>",
   "spec_version": "0.2"}]}`.
 - **R38.** Each product has one level marked `"recommended": true` in `manifest.json` (and in the
-  release notes): the highest level in the release. Users who want the best data available take the
-  recommended entry for each product and needn't know the levels.
+  release notes): the highest level in the release. A copy of it is published as
+  `<product>/recommended.<ext>`, so users who want the best data available use the same file name for
+  every product and needn't know the levels. The copy keeps its `qc_level` attribute; the manifest
+  lists only the level.
 
 ## 8. Access
 

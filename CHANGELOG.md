@@ -8,6 +8,11 @@ cite its number in [docs/spec.md](docs/spec.md) (e.g. R14). `release-cresst` mov
 
 ### Highlights
 
+### Added
+
+- `<product>/recommended.zarr` and `.nc` in each release: a copy of the product's recommended level, so the best
+  data have the same file name for every product (R38).
+
 ### Changed
 
 - Profiler products also carry the `advanced` level, so every product has `ooi` to `advanced`. Their pH is as at

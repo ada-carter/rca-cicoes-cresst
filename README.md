@@ -381,7 +381,7 @@ Output is written next to the input file. See `bin-dataset --help` for full opti
 
 ## Releases (`release-cresst`)
 
-Products are published as versioned, never-changed releases under `s3://rca-advanced-qaqc/cresst-easy-one-rca/` ([spec](docs/spec.md) sections 7 and 10). Consumers start from `catalog.json`, then read a release's `manifest.json`, where each product's `recommended: true` entry is the level to use (the highest in the release, R38):
+Products are published as versioned, never-changed releases under `s3://rca-advanced-qaqc/cresst-easy-one-rca/` ([spec](docs/spec.md) sections 7 and 10). Consumers start from `catalog.json`, then read a release's `manifest.json`, where each product's `recommended: true` entry is the level to use (the highest in the release, R38). Each product folder also holds that level as `recommended.zarr` and `recommended.nc`, so the best data for any product is `releases/<version>/<product>/recommended.zarr`:
 
 ```
 cresst-easy-one-rca/
@@ -390,6 +390,7 @@ cresst-easy-one-rca/
     manifest.json  RELEASE_NOTES.md  build_report.json
     annotations.csv  ledger.csv  adjustments.csv
     <product>/<level>.zarr  <product>/<level>.nc      e.g. slope_base_profiles/hitl.zarr
+    <product>/recommended.zarr  <product>/recommended.nc   copy of the recommended level
 ```
 
 `release-cresst` builds nothing: it packages whatever products and levels are in a build directory, so a release can carry any subset of levels. Product names drop the dates (`<site>_profiles`, `<site>_profiles_binned_24h`, `<site>_fixed_1h`); time coverage is in the manifest.
@@ -408,7 +409,7 @@ sync-cresst --bucket rca-advanced-qaqc/cresst-easy-one-rca --release v2026.11.0 
 git push origin v2026.11.0
 ```
 
-`release-cresst` refuses to run if the changelog has no `Unreleased` highlights, if the version already exists, or if the products were built from a different or uncommitted commit (override with `--allow-dirty`, which also skips the tag). It writes `data/cresst-easy-one-rca/releases/<version>/`, adds the release to `catalog.json`, moves the changelog's `Unreleased` section under the version, and tags the build commit locally. `RELEASE_NOTES.md` diffs the release against the previous one: ledger decisions, adjustments, products and time coverage, and masking (`build_report.json`). `--legacy-from` packaged the 2026-10-23 flat build as `v2026.10`.
+`release-cresst` refuses to run if the changelog has no `Unreleased` highlights, if the version already exists, or if the products were built from a different or uncommitted commit (override with `--allow-dirty`, which also skips the tag). It writes `data/cresst-easy-one-rca/releases/<version>/`, adds the release to `catalog.json`, moves the changelog's `Unreleased` section under the version, and tags the build commit locally. `RELEASE_NOTES.md` diffs the release against the previous one: ledger decisions, adjustments, products and time coverage, and masking (`build_report.json`).
 
 ## Syncing Products (`sync-cresst`)
 

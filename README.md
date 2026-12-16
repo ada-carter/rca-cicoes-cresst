@@ -2,6 +2,8 @@
 
 Curated data products from OOI Regional Cabled Array (RCA) profiler moorings and seafloor benthic packages.
 
+> **AI disclosure.** Code and documentation were written with AI-assisted coding tools (GitHub Copilot; Claude Opus 4.8 and 5.5 in Claude Code; May–December 2026), and the maintainers reviewed and tested all changes.
+
 ## Contents
 
 - [Setup](#setup)

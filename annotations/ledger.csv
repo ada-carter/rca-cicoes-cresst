@@ -99,7 +99,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4229,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,52709c0745
 4326,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,8f544f9943
 4342,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,200eed7ede
-4352,CE02SHBP,superseded,['corrected_dissolved_oxygen'],llm,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,aada7ec6f9
+4352,CE02SHBP,superseded,,,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,aada7ec6f9
 4387,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,071fac4a11
 4388,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,502fe488ea
 4538,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,7d7320aad6
@@ -302,7 +302,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4230,CE04OSBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,72bb2bbe29
 4327,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,5e17f6f789
 4343,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,af69e083a0
-4353,CE04OSBP,superseded,['corrected_dissolved_oxygen'],llm,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,4b162ba808
+4353,CE04OSBP,superseded,,,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,4b162ba808
 4539,CE04OSBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,92d4fc4568
 4556,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,3812adcbea
 4604,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,e177288a7d
@@ -447,7 +447,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 1061,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,9bf3c61a49
 1062,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,ae59c687ea
 1063,CE04OSPS,mask,['corrected_dissolved_oxygen'],llm,Corrected dissolved oxygen flagged suspect due to possible sensor malfunction.,llm (pre-ledger),applied,,,,b275c513e3
-1064,CE04OSPS,ignore,,llm,JD: data look acceptable within date range,llm (pre-ledger),applied,2026-12-17,human,,079481eac5
+1064,CE04OSPS,ignore,,,JD: data look acceptable within date range,llm (pre-ledger),applied,2026-12-17,human,,079481eac5
 1485,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2a5801e283
 1545,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,bc94e8afef
 2326,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,9b7a8f57eb
@@ -536,8 +536,8 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4211,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,49a4f07c50
 4231,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,8bf628bd71
 4325,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,2eb5d6bba3
-4341,CE04OSPS,superseded,['corrected_dissolved_oxygen'],llm,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,abc4e1a2af
-4348,CE04OSPS,superseded,['corrected_dissolved_oxygen'],llm,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,349747291e
+4341,CE04OSPS,superseded,,,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,abc4e1a2af
+4348,CE04OSPS,superseded,,,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,349747291e
 4393,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,a944d01717
 4540,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,3af349f004
 4562,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,8115c369ab
@@ -820,8 +820,8 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4110,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,1984510c80
 4227,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,963961595a
 4329,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,68f10323c8
-4345,RS01SBPS,superseded,['corrected_dissolved_oxygen'],llm,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,bda87d97dd
-4350,RS01SBPS,superseded,['corrected_dissolved_oxygen'],llm,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,17fa7b51f5
+4345,RS01SBPS,superseded,,,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,bda87d97dd
+4350,RS01SBPS,superseded,,,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,17fa7b51f5
 4389,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,eb093d00a4
 4397,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,d963f94099
 4535,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,b24eae7501
@@ -1005,7 +1005,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4226,RS01SLBS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2dafda880e
 4328,RS01SLBS,ignore,,,Not a product instrument.,rule,applied,,,,db3ca836e5
 4344,RS01SLBS,ignore,,,Not a product instrument.,rule,applied,,,,efd87e31e4
-4349,RS01SLBS,superseded,['corrected_dissolved_oxygen'],llm,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,6b9310214a
+4349,RS01SLBS,superseded,,,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,6b9310214a
 4394,RS01SLBS,ignore,,,Not a product instrument.,rule,applied,,,,7e254aa65a
 4536,RS01SLBS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2ab24002d0
 4591,RS01SLBS,ignore,,,Not a product instrument.,rule,applied,,,,cc87b68af6
@@ -1092,7 +1092,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4323,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,3eb0652d73
 4324,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,231cbe7caf
 4340,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,fe65d589cb
-4347,RS03AXBS,superseded,['corrected_dissolved_oxygen'],llm,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,82e040bfaf
+4347,RS03AXBS,superseded,,,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,82e040bfaf
 4437,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,eb23d45126
 4548,RS03AXBS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,6735ee1417
 4630,RS03AXBS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,6969e3e880
@@ -1288,8 +1288,8 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4016,RS03AXPS,mask,"['pco2_seawater', 'partial_pressure_co2_ssw', 'xco2_atm']",llm,HITL review flagged the pCO2 data as inaccurate (qcFlag fail) and advises against use in analysis.,llm (pre-ledger),applied,,,,a05fabf4c2
 4017,RS03AXPS,mask,"['pco2_seawater', 'partial_pressure_co2_ssw', 'xco2_atm']",llm,HITL review flagged the pCO2 data as inaccurate (qcFlag fail) and advises against use in analysis.,llm (pre-ledger),applied,,,,a05fabf4c2
 4241,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,3867064102
-4346,RS03AXPS,superseded,['corrected_dissolved_oxygen'],llm,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,03d85425e0
-4351,RS03AXPS,superseded,['corrected_dissolved_oxygen'],llm,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,47181ce9d0
+4346,RS03AXPS,superseded,,,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,03d85425e0
+4351,RS03AXPS,superseded,,,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,47181ce9d0
 4395,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,a7b01307d5
 4398,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,f70d6a867c
 4412,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,d908dcb0b8

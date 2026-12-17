@@ -104,7 +104,8 @@ def save(ledger: pd.DataFrame, view: pd.DataFrame, edited: pd.DataFrame) -> str:
     edited = edited.fillna("")
     edited[EDITABLE] = edited[EDITABLE].apply(lambda c: c.str.strip())  # a cleared cell can keep a space
     changed = edited[EDITABLE].ne(view[EDITABLE]).any(axis=1)
-    rows = edited[changed | edited["approve"]]
+    rows = edited[changed | edited["approve"]].copy()
+    rows.loc[rows["decision"] != "mask", ["parameters_affected", "parameters_source"]] = ""  # only masks name parameters
     for _, r in rows.iterrows():
         if problem := bad_params(r["parameters_affected"]):
             raise ValueError(f"id {r['id']}: {problem}")
@@ -128,9 +129,10 @@ def app() -> None:
     df = ledger.merge(load_raw((Path(ANNOTATIONS_DIR) / RAW_DIR / "harvest_manifest.csv").stat().st_mtime),
                       on=["id", "subsite"], how="left")
 
+    any_flagged = (df["flag"] != "").any()  # flag column and filter only while some rows carry one
     with st.sidebar:
         unreviewed = st.toggle("Not yet reviewed by a person", value=True)
-        flagged = st.toggle("Flagged only", help="Borderline judgements; they also sort to the top.")
+        flagged = any_flagged and st.toggle("Flagged only", help="Borderline judgements; they also sort to the top.")
         status = st.segmented_control("Status", ["proposed", "applied", "all"], default="all", required=True)
         subsites = st.multiselect("Subsite", sorted(df["subsite"].unique()))
         decisions = st.multiselect("Decision", DECISIONS)
@@ -173,7 +175,8 @@ def app() -> None:
                 "neptunea", display_text="open", help="Curated product around the window; none if no product uses the sensor"),
             "annotation": st.column_config.TextColumn("annotation", width="large"),
             "ooi_parameters": st.column_config.TextColumn("OOI parameters", help="Official parameters; they take precedence"),
-            "flag": st.column_config.TextColumn("flag", width="medium", help="Borderline judgement worth a person's look"),
+            "flag": st.column_config.TextColumn("flag", width="medium", help="Borderline judgement worth a person's look")
+            if any_flagged else None,
             "decision": st.column_config.SelectboxColumn("decision", options=DECISIONS, required=True),
             "parameters_affected": st.column_config.TextColumn(
                 "parameters_affected", help="Python list of product variables, e.g. ['ph_seawater']; base CTD parameters only"),
@@ -203,7 +206,7 @@ def app() -> None:
             st.markdown(f"**{row['subsite']} {row['sensor']}**  ·  {row['window']}  ·  qcFlag `{row['qcFlag'] or 'null'}`  ·  "
                         f"OOI parameters: {row['ooi_parameters'] or 'none (whole stream)'}")
             st.write(row["annotation"])
-            if row["neptunea"]:
+            if pd.notna(row["neptunea"]):  # no link is NaN, which is truthy
                 st.link_button("Open in Neptunea", row["neptunea"], icon=":material/open_in_new:")
             st.markdown(f"**{row['decision']}** {row['parameters_affected']}  ·  {row['rationale']}  ·  _{row['decided_by']}_")
             if row["flag"]:

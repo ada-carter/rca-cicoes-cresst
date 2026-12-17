@@ -1418,7 +1418,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6796,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,f3f4b3f52e
 6842,RS03AXPS,ignore,,,"Platform blowdown: real ocean event, not a data-quality problem.",human,applied,2026-10-16,human,,666b11bd51
 6843,RS03AXPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Unusually/abruptly low conductivity makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,83b46ec06c
-6887,RS03AXPS,mask,"['partial_pressure_co2_ssw', 'pco2_seawater', 'xco2_atm']",llm,pCO2 consistently outside valid range; instrument marked failed.,claude (in-session review),applied,,,"Open-ended, still open in the 2026-11-12 harvest; would mask the next deployment. Re-harvest or ask OOI to close.",21a3998dc8
+6887,RS03AXPS,mask,"['partial_pressure_co2_ssw', 'pco2_seawater', 'xco2_atm']",llm,pCO2 consistently outside valid range; instrument marked failed.,claude (in-session review),applied,2026-12-17,human,,21a3998dc8
 6890,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,0070df4d7f
 6893,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity drop/clog; salinity/density bad, DO and nitrate inherit.",claude (in-session review),applied,,,,f5b60d121a
 6913,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity drop/clog on PC CTD; salinity/density bad, DO inherits.",claude (in-session review),applied,,,,83b46ec06c
@@ -1429,7 +1429,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6968,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,48e512c4d8
 6973,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,c062deee48
 6979,RS03AXPS,mask,['ph_seawater'],llm,"Noisy pH (suspect), open-ended.",claude (in-session review),applied,,,,a19af5527f
-6980,RS03AXPS,mask,"['nitrate_concentration', 'salinity_corrected_nitrate']",llm,"Nitrate lamp error; instrument stops mid-profile (suspect), open-ended.",claude (in-session review),applied,,,"Lamp error truncates profiles (missing data), collected values not described as bad; open-ended too. Suggest: ignore",1f36a55cdd
+6980,RS03AXPS,ignore,,,JD: nitrate lamp error truncates profile but data looks credible,claude (in-session review),applied,2026-12-17,human,,1f36a55cdd
 6996,RS03AXPS,ignore,,,"Not operational: missing data, not bad data.",claude (in-session review),applied,2026-11-13,human,,ea4504a286
 6997,RS03AXPS,ignore,,,"Not operational: missing data, not bad data.",claude (in-session review),applied,2026-11-13,human,,b0bd7e0e1f
 6998,RS03AXPS,ignore,,,"Not operational: missing data, not bad data.",claude (in-session review),applied,2026-11-13,human,,8f44f79c8e

@@ -447,7 +447,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 1061,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,9bf3c61a49
 1062,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,ae59c687ea
 1063,CE04OSPS,mask,['corrected_dissolved_oxygen'],llm,Corrected dissolved oxygen flagged suspect due to possible sensor malfunction.,llm (pre-ledger),applied,,,,b275c513e3
-1064,CE04OSPS,mask,['corrected_dissolved_oxygen'],llm,Corrected dissolved oxygen flagged suspect due to a possible calibration data issue.,llm (pre-ledger),applied,,,"Judgement call: 'possible issue with calibration data', no correction stated; kept as mask.",079481eac5
+1064,CE04OSPS,ignore,,llm,JD: data look acceptable within date range,llm (pre-ledger),applied,2026-12-17,human,,079481eac5
 1485,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2a5801e283
 1545,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,bc94e8afef
 2326,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,9b7a8f57eb
@@ -602,7 +602,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 5800,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,f050a31567
 5801,CE04OSPS,mask,['pco2_seawater'],llm,Instrument sampling irregularly with a ground fault; data became inconsistent and then invalid.,llm (pre-ledger),applied,,,,a5895d6f8e
 5802,CE04OSPS,mask,"['pco2_seawater', 'partial_pressure_co2_ssw', 'xco2_atm']",llm,pCO2 data flagged suspect and out of range due to possible sensor malfunction.,llm (pre-ledger),applied,,,,bae26a7cfa
-5815,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,"Borderline: Digi timestamps off; ignore if data undelivered, mask if served with wrong times.",163f646993
+5815,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,2026-12-17,human,,163f646993
 5828,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,6e03864605
 5877,CE04OSPS,mask,['ph_seawater'],llm,HITL review and automated QC determined pH data are inaccurate during this period.,llm (pre-ledger),applied,,,,4efe7440a8
 5881,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,Persistent conductivity drop makes salinity- and density-derived products suspect.,claude (in-session review),applied,,,,0c3fccee7a
@@ -892,7 +892,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 5794,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,ab04a14fb4
 5795,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,2a8e06aa7f
 5806,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,89ac74128e
-5814,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,"Borderline: Digi timestamps off; ignore if data undelivered, mask if served with wrong times.",c821bfd4ef
+5814,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,2026-12-17,human,,c821bfd4ef
 5817,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,667530eff0
 5824,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,733210efb1
 5880,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,02f5deb68c
@@ -1183,13 +1183,13 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 1311,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,522dc1efda
 1313,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,27756944dc
 1314,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,0a021cbbee
-1315,RS03AXPS,mask,['ph_seawater'],llm,Unusually low L0 conductivity from the co-located CTD makes pH suspect (qcFlag suspect).,llm (pre-ledger),applied,,,"PHSEN flagged only for CTD conductivity; PHSEN pH salinity-insensitive, not inherited per repo policy. Suggest: ignore",593fbeec8c
+1315,RS03AXPS,mask,['ph_seawater'],llm,Unusually low L0 conductivity from the co-located CTD makes pH suspect (qcFlag suspect).,llm (pre-ledger),applied,2026-12-17,human,,593fbeec8c
 1316,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,48425632be
 1317,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,602418767c
 1318,RS03AXPS,mask,['salinity_corrected_nitrate'],official,Low CTD conductivity; OOI official parameters list salinity-corrected nitrate only.,claude (in-session review),applied,,,,8ccddc059e
 1319,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,d7f570d572
 1320,RS03AXPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Unusually/abruptly low conductivity makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,d1abc40816
-1321,RS03AXPS,mask,['ph_seawater'],llm,pH L2 product uses co-located CTD salinity; abruptly low conductivity makes ph_seawater suspect (per HITL annotation).,llm (pre-ledger),applied,,,"PHSEN flagged only for CTD conductivity; PHSEN pH salinity-insensitive, not inherited per repo policy. Suggest: ignore",55d3ed7863
+1321,RS03AXPS,mask,['ph_seawater'],llm,pH L2 product uses co-located CTD salinity; abruptly low conductivity makes ph_seawater suspect (per HITL annotation).,llm (pre-ledger),applied,2026-12-17,human,,55d3ed7863
 1322,RS03AXPS,mask,['optical_backscatter'],official,Low CTD conductivity; OOI official parameters list backscatter only (salinity enters the seawater-scattering correction).,claude (in-session review),applied,,,Flagged only for CTD conductivity; backscatter is salinity-insensitive per repo policy (SALINITY_INSENSITIVE). Suggest: ignore,7052d26a42
 1323,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,522dc1efda
 1324,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,522dc1efda

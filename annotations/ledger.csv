@@ -1190,19 +1190,19 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 1319,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,d7f570d572
 1320,RS03AXPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Unusually/abruptly low conductivity makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,d1abc40816
 1321,RS03AXPS,mask,['ph_seawater'],llm,pH L2 product uses co-located CTD salinity; abruptly low conductivity makes ph_seawater suspect (per HITL annotation).,llm (pre-ledger),applied,2026-12-17,human,,55d3ed7863
-1322,RS03AXPS,mask,['optical_backscatter'],official,Low CTD conductivity; OOI official parameters list backscatter only (salinity enters the seawater-scattering correction).,claude (in-session review),applied,,,Flagged only for CTD conductivity; backscatter is salinity-insensitive per repo policy (SALINITY_INSENSITIVE). Suggest: ignore,7052d26a42
+1322,RS03AXPS,ignore,,,JD: data looks credible within time range,claude (in-session review),applied,2026-12-17,human,,7052d26a42
 1323,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,522dc1efda
 1324,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,522dc1efda
 1325,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,522dc1efda
-1326,RS03AXPS,mask,['ph_seawater'],llm,Unusually low L0 conductivity from the co-located CTD makes pH suspect (qcFlag suspect).,llm (pre-ledger),applied,,,"PHSEN flagged only for CTD conductivity; PHSEN pH salinity-insensitive, not inherited per repo policy. Suggest: ignore",593fbeec8c
+1326,RS03AXPS,mask,['ph_seawater'],llm,Unusually low L0 conductivity from the co-located CTD makes pH suspect (qcFlag suspect).,llm (pre-ledger),applied,2026-12-17,human,,593fbeec8c
 1327,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,48425632be
 1328,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,602418767c
 1329,RS03AXPS,mask,['salinity_corrected_nitrate'],official,Low CTD conductivity; OOI official parameters list salinity-corrected nitrate only.,claude (in-session review),applied,,,,8ccddc059e
 1330,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,bc201b2c23
 1331,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,8c1e283915
 1332,RS03AXPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Unusually/abruptly low conductivity makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,d1abc40816
-1333,RS03AXPS,mask,['ph_seawater'],llm,pH L2 product uses co-located CTD salinity; abruptly low conductivity makes ph_seawater suspect (per HITL annotation).,llm (pre-ledger),applied,,,"PHSEN flagged only for CTD conductivity; PHSEN pH salinity-insensitive, not inherited per repo policy. Suggest: ignore",55d3ed7863
-1334,RS03AXPS,mask,['optical_backscatter'],official,Low CTD conductivity; OOI official parameters list backscatter only (salinity enters the seawater-scattering correction).,claude (in-session review),applied,,,Flagged only for CTD conductivity; backscatter is salinity-insensitive per repo policy (SALINITY_INSENSITIVE). Suggest: ignore,7052d26a42
+1333,RS03AXPS,mask,['ph_seawater'],llm,pH L2 product uses co-located CTD salinity; abruptly low conductivity makes ph_seawater suspect (per HITL annotation).,llm (pre-ledger),applied,2026-12-17,human,,55d3ed7863
+1334,RS03AXPS,ignore,,,JD: data look credible in time range,claude (in-session review),applied,2026-12-17,human,,7052d26a42
 1335,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,0ed8d721dc
 1336,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,e60b8e4784
 1337,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,ffd90041ff

@@ -4,8 +4,8 @@
 Reads harvested annotations from annotations/raw/<SUBSITE>.csv and adds `proposed`
 rows to annotations/ledger.csv for every annotation that is not yet in the
 ledger or whose content (text, qcFlag, parameters, refdes) changed since its
-decision. Approved rows are never overwritten. A reviewer approves proposals by
-setting status=approved (and reviewed_at, reviewed_by) in a PR.
+decision. Applied rows are never overwritten. A reviewer approves proposals by
+setting status=applied (and reviewed_at, reviewed_by) in a PR.
 
 - Annotations on instruments outside the products are ignored by rule (no LLM).
 - Claude judges data-quality relevance for the rest. When OOI lists official
@@ -152,7 +152,7 @@ def propose(client, row: pd.Series, netcdf_names: dict[int, str]) -> dict:
     refdes = f"{row['subsite']}-{row['node']}-{row['sensor']}"
     if pd.notna(row["sensor"]) and refdes not in PRODUCT_REFDES:
         return {**base, "decision": "ignore", "parameters_affected": "", "parameters_source": "",
-                "rationale": "Not a product instrument.", "decided_by": "rule", "status": "approved"}
+                "rationale": "Not a product instrument.", "decided_by": "rule", "status": "applied"}
 
     instrument = SENSOR_CLASS_TO_INSTRUMENT.get(str(row["sensor"]).split("-")[-1][:5])
     default_params = INSTRUMENT_TO_PARAMS.get(instrument, ALL_PRODUCT_PARAMS)

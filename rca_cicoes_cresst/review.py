@@ -88,7 +88,7 @@ def bad_params(value: str) -> str | None:
 
 def save(ledger: pd.DataFrame, view: pd.DataFrame, edited: pd.DataFrame) -> str:
     """Write edited and approved rows: both become reviewed_by=human with today's reviewed_at and no flag;
-    approved rows also get status=approved."""
+    approved rows also get status=applied."""
     edited = edited.fillna("")
     changed = edited[EDITABLE].ne(view[EDITABLE]).any(axis=1)
     rows = edited[changed | edited["approve"]]
@@ -102,7 +102,7 @@ def save(ledger: pd.DataFrame, view: pd.DataFrame, edited: pd.DataFrame) -> str:
     ledger.loc[ids, EDITABLE] = rows.set_index("id")[EDITABLE]
     ledger.loc[ids, ["reviewed_by", "reviewed_at", "flag"]] = ["human", date.today().isoformat(), ""]
     approved = rows.loc[rows["approve"], "id"]
-    ledger.loc[approved, "status"] = "approved"
+    ledger.loc[approved, "status"] = "applied"
     ledger = ledger.reset_index()
     ledger = ledger.assign(_id=ledger["id"].astype(int)).sort_values(["subsite", "_id"])
     ledger[LEDGER_COLUMNS].to_csv(LEDGER, index=False)
@@ -118,7 +118,7 @@ def app() -> None:
     with st.sidebar:
         unreviewed = st.toggle("Not yet reviewed by a person", value=True)
         flagged = st.toggle("Flagged only", help="Borderline judgements; they also sort to the top.")
-        status = st.segmented_control("Status", ["proposed", "approved", "all"], default="all", required=True)
+        status = st.segmented_control("Status", ["proposed", "applied", "all"], default="all", required=True)
         subsites = st.multiselect("Subsite", sorted(df["subsite"].unique()))
         decisions = st.multiselect("Decision", DECISIONS)
         flags = st.multiselect("qcFlag", sorted(df["qcFlag"].dropna().unique()))

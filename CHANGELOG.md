@@ -17,6 +17,8 @@ cite its number in [docs/spec.md](docs/spec.md) (e.g. R14). `release-cresst` mov
 
 - Profiler products also carry the `advanced` level, so every product has `ooi` to `advanced`. Their pH is as at
   `hitl` (R17). `deploymentcorrected` stays shallow-profiler only until the corrections cover other products (R39).
+- Ledger `status` values are `proposed` and `applied` (was `approved`): `applied` means the builds use the row.
+  Human sign-off is recorded only by `reviewed_by=human` (R18).
 
 ## [v2026.11.0] - 2026-11-18
 

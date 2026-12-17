@@ -227,7 +227,7 @@ def harvest_time(subsite: str, annotations_dir: str = ANNOTATIONS_DIR) -> pd.Tim
 
 
 def load_annotations(subsite: str, nodes: set[str] | None = None, annotations_dir: str = ANNOTATIONS_DIR) -> pd.DataFrame:
-    """Approved `mask` decisions from the ledger, with windows from the latest harvest.
+    """Applied `mask` decisions from the ledger, with windows from the latest harvest.
 
     Annotation masking matches on parameter name, and instruments on different
     nodes of the same mooring share parameter names — so filter to the nodes
@@ -248,11 +248,11 @@ def load_annotations(subsite: str, nodes: set[str] | None = None, annotations_di
     changed = known[known.apply(content_hash, axis=1).values != ledger.loc[known["id"], "content_hash"].values]
     if len(changed):
         logger.warning(f"{subsite}: {len(changed)} annotations edited by OOI since review, run curate-annotations: {sorted(changed['id'])}")
-    proposed = ledger.loc[known["id"]].query("status != 'approved'")
+    proposed = ledger.loc[known["id"]].query("status != 'applied'")
     if len(proposed):
-        logger.warning(f"{subsite}: {len(proposed)} proposed decisions not applied until approved: {sorted(proposed.index)}")
+        logger.warning(f"{subsite}: {len(proposed)} proposed decisions not applied until approved in review: {sorted(proposed.index)}")
 
-    masks = ledger[(ledger["decision"] == "mask") & (ledger["status"] == "approved")]
+    masks = ledger[(ledger["decision"] == "mask") & (ledger["status"] == "applied")]
     unknown = {p for s in masks["parameters_affected"] for p in ast.literal_eval(s)} - set(PARAM_TO_INSTRUMENT)
     if unknown:
         logger.warning(f"ledger names unknown parameters (typo?), they mask nothing: {sorted(unknown)}")
@@ -262,7 +262,7 @@ def load_annotations(subsite: str, nodes: set[str] | None = None, annotations_di
         sorted(inherit_params(ast.literal_eval(masks.at[i, "parameters_affected"]), node, end))
         for i, node, end in zip(annotations["id"], annotations["node"], annotations["endDT"])
     ]
-    logger.info(f"{subsite}: {len(annotations)} approved mask annotations (nodes={nodes}, harvested {harvested})")
+    logger.info(f"{subsite}: {len(annotations)} applied mask annotations (nodes={nodes}, harvested {harvested})")
     return annotations
 
 
@@ -510,7 +510,7 @@ def qc_steps(level: str, advanced_ph: bool = True) -> str:
         steps.append("advanced pH: ph_seawater masked where any advanced test failed (3)" if advanced_ph
                      else "advanced pH: not applied to profiler products")
     if qc_at(level, "hitl"):
-        steps.append("HITL: approved annotations/ledger.csv masks, plus CTD-salinity inheritance")
+        steps.append("HITL: applied annotations/ledger.csv masks, plus CTD-salinity inheritance")
     if qc_at(level, "qartod"):
         steps.append(f"QARTOD: each variable masked where its flag is in {sorted(QARTOD_EXCLUDE)}")
     return " | ".join(f"{i}. {s}" for i, s in enumerate(steps, 1)) or "none: OOI values as served"

@@ -189,7 +189,7 @@ attribute.
   on sediment-embedded seafloor sensors (~63%).
 - **R18.** HITL annotations: OOI's human-in-the-loop annotations are harvested from the OOI M2M
   API, and each gets one reviewed decision in `annotations/ledger.csv`: `mask`, `ignore` or
-  `superseded`. Only approved `mask` rows apply, using the annotation's time window from the
+  `superseded`. Only `mask` rows with `status=applied` apply, using the annotation's time window from the
   latest harvest. An annotation with no end date masks to the end of the data.
 - **R19.** A mask applies to the named variables on every instrument at the annotation's node
   (OOI wildcards: a missing node applies to the whole site).
@@ -210,7 +210,7 @@ attribute.
   salinity is corrected, `sea_water_density` is shifted by the TEOS-10 change (`gsw.rho`, as OOI
   computes it), so uncorrected deployments keep OOI's values.
 - **R25.** At `hitl` and above, every variable has a `hitl_masks` attribute: a JSON list with one
-  entry per approved mask annotation that matched the variable's data, after R19 and R20 are
+  entry per applied mask annotation that matched the variable's data, after R19 and R20 are
   applied. Each entry has `annotation_id` (integer), `begin` and `end` (ISO 8601 UTC; `end` is null
   for an open-ended annotation, which masks to the end of the data) and `via`:
   - `direct`: the annotation names this variable on this variable's instrument;
@@ -371,7 +371,7 @@ All are publicly readable without credentials.
   dbar). Fixing the index or finding casts from pressure is planned.
 - Deep-profiler chlorophyll and CDOM are not despiked; a spike is averaged into its bin. They keep
   OOI's profiler-specific names (`flntu_x_mmp_cds_…`, `flcdr_x_mmp_cds_…`).
-- Most annotation decisions (made by an LLM, approved for use) have not yet been reviewed by a
+- Most annotation decisions (made by an LLM, applied in the builds) have not yet been reviewed by a
   person; `v2026.11.1` is planned as the first release with every decision reviewed.
 
 ## 10. Versioning and release

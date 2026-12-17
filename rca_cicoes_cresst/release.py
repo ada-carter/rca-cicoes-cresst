@@ -231,6 +231,7 @@ def ledger_diff(prev: pd.DataFrame | None, cur: pd.DataFrame) -> str:
     if prev is None:
         return "No previous release to compare with.\n"
     keys = ["decision", "status", "parameters_affected", "rationale"]
+    prev = prev.replace({"status": {"approved": "applied"}})  # v2026.11.0 called applied rows approved
     m = cur.merge(prev[["id"] + keys], on="id", how="left", suffixes=("", "_prev"), indicator=True)
     added = m[m["_merge"] == "left_only"]
     both = m[m["_merge"] == "both"]

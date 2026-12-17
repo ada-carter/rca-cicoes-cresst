@@ -90,6 +90,7 @@ def save(ledger: pd.DataFrame, view: pd.DataFrame, edited: pd.DataFrame) -> str:
     """Write edited and approved rows: both become reviewed_by=human with today's reviewed_at and no flag;
     approved rows also get status=applied."""
     edited = edited.fillna("")
+    edited[EDITABLE] = edited[EDITABLE].apply(lambda c: c.str.strip())  # a cleared cell can keep a space
     changed = edited[EDITABLE].ne(view[EDITABLE]).any(axis=1)
     rows = edited[changed | edited["approve"]]
     for _, r in rows.iterrows():

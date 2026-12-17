@@ -9,6 +9,7 @@ Usage:
     review-annotations
 """
 import ast
+import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -18,9 +19,10 @@ import pandas as pd
 import streamlit as st
 
 from rca_cicoes_cresst.common import (ANNOTATIONS_DIR, LEDGER_FILE, PARAM_ALIASES, PARAM_TO_INSTRUMENT, RAW_DIR,
-                                      read_preload, read_sites)
+                                      fs, read_preload, read_sites)
 from rca_cicoes_cresst.curate import LEDGER_COLUMNS, official_params
 from rca_cicoes_cresst.harvest_annotations import SITES
+from rca_cicoes_cresst.release import BUCKET
 
 LEDGER = Path(ANNOTATIONS_DIR) / LEDGER_FILE
 DECISIONS = ["mask", "ignore", "superseded"]
@@ -49,29 +51,39 @@ def load_raw(mtime: float) -> pd.DataFrame:
     })
 
 
-def neptunea_link(r: pd.Series, sites: pd.DataFrame) -> str | None:
-    """Neptunea's curated product for the annotated sensor, zoomed around the window. A sensor outside the products
-    links to its node's product sensors when they carry its parameter, since masks match node + parameter."""
+@st.cache_data(show_spinner=False, ttl="1h")
+def served_variables() -> dict[str, set[str]]:
+    """Variables per product in the latest published release: what Neptunea can show."""
+    latest = json.loads(fs.cat(f"{BUCKET}/catalog.json"))["latest"]
+    served = {}
+    for e in json.loads(fs.cat(f"{BUCKET}/releases/{latest}/manifest.json"))["products"]:
+        served.setdefault(e["product"], set()).update(e["variables"])
+    return served
+
+
+def neptunea_link(r: pd.Series, sites: pd.DataFrame, served: dict[str, set[str]]) -> str | None:
+    """Neptunea's curated product for the annotated sensor, zoomed around the window. Links to a variable the product
+    serves: an annotated one if served, else its instrument's served sibling (L1 nitrate -> salinity_corrected_nitrate).
+    A sensor outside the products links to its node's product sensors, since masks match node + parameter."""
     prefix = f"{r['subsite']}-{r['sensor']}".rstrip("*-")
     on = lambda p: sites[sites["refdes"].str.startswith(p) | sites["stitch_from"].fillna("").str.startswith(p)]
     params = ast.literal_eval(r["parameters_affected"]) if r["parameters_affected"] else \
         r["ooi_parameters"].split(", ") if r["ooi_parameters"] else []
-    params = [PARAM_ALIASES.get(p, p) for p in params]
+    params = [p for p in dict.fromkeys(PARAM_ALIASES.get(p, p) for p in params) if p in PARAM_TO_INSTRUMENT]
     instruments = lambda p: {PARAM_TO_INSTRUMENT[p]} if isinstance(PARAM_TO_INSTRUMENT[p], str) else set(PARAM_TO_INSTRUMENT[p])
-    fits = lambda hit, p: p in PARAM_TO_INSTRUMENT and hit["instrument"].isin(instruments(p)).any()
-    hit = on(prefix)
-    var = next((p for p in [*params, *PARAM_TO_INSTRUMENT] if fits(hit, p)), None)
-    if var is None:
-        hit = on("-".join(prefix.split("-")[:2]))
-        var = next((p for p in params if fits(hit, p)), None)
-    if var is None:
+    siblings = [q for p in params for q in PARAM_TO_INSTRUMENT if instruments(q) & instruments(p)]
+    product = lambda s: f"{s['site']}_profiles" if s["product"] == "profiler" else f"{s['site']}_fixed_1h"
+    pick = lambda hit, candidates: next(((p, s) for p in candidates for _, s in hit.iterrows()
+                                         if s["instrument"] in instruments(p) and p in served.get(product(s), ())), None)
+    found = pick(on(prefix), [*params, *siblings, *PARAM_TO_INSTRUMENT]) or \
+        pick(on("-".join(prefix.split("-")[:2])), [*params, *siblings])
+    if found is None:
         return None
-    site = hit[hit["instrument"].isin(instruments(var))].iloc[0]
+    var, site = found
     begin, end = pd.Timestamp(r["begin"]), pd.Timestamp(r["end"] or pd.Timestamp.now("UTC"))
     pad = max((end - begin) / 4, pd.Timedelta(days=2))
-    return f"{NEPTUNEA}?" + urlencode({
-        "product": f"{site['site']}_profiles" if site["product"] == "profiler" else f"{site['site']}_fixed_1h",
-        "var": var, "start": f"{begin - pad:%Y-%m-%d}", "end": f"{end + pad:%Y-%m-%d}"})
+    return f"{NEPTUNEA}?" + urlencode({"product": product(site), "var": var,
+                                       "start": f"{begin - pad:%Y-%m-%d}", "end": f"{end + pad:%Y-%m-%d}"})
 
 
 def bad_params(value: str) -> str | None:
@@ -140,7 +152,7 @@ def app() -> None:
         keep &= df["flag"] != ""
     view = df[keep]
     sites = read_sites()
-    view = view.assign(neptunea=view.apply(neptunea_link, axis=1, sites=sites) if len(view) else None, approve=False, _unflagged=view["flag"] == "", _id=view["id"].astype(int))
+    view = view.assign(neptunea=view.apply(neptunea_link, axis=1, sites=sites, served=served_variables()) if len(view) else None, approve=False, _unflagged=view["flag"] == "", _id=view["id"].astype(int))
     view = view.sort_values(["_unflagged", "subsite", "_id"])[SHOWN].reset_index(drop=True)
 
     st.title("Annotation review")

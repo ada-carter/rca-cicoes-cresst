@@ -1208,7 +1208,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 1337,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,ffd90041ff
 1338,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,f387abbb98
 1339,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,6033242b3a
-1340,RS03AXPS,mask,['ph_seawater'],llm,Unusually low L0 conductivity from the co-located CTD makes pH suspect (qcFlag suspect).,llm (pre-ledger),applied,,,"PHSEN flagged only for CTD conductivity; PHSEN pH salinity-insensitive, not inherited per repo policy. Suggest: ignore",593fbeec8c
+1340,RS03AXPS,mask,['ph_seawater'],llm,Unusually low L0 conductivity from the co-located CTD makes pH suspect (qcFlag suspect).,llm (pre-ledger),applied,2026-12-17,human,,593fbeec8c
 1341,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,48425632be
 1342,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,602418767c
 1343,RS03AXPS,mask,['salinity_corrected_nitrate'],official,Low CTD conductivity; OOI official parameters list salinity-corrected nitrate only.,claude (in-session review),applied,,,,8ccddc059e
@@ -1307,7 +1307,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4711,RS03AXPS,mask,['ph_seawater'],llm,HITL review and automated QC determined pH data are inaccurate during this period.,llm (pre-ledger),applied,,,,c3408f22f0
 4712,RS03AXPS,mask,['ph_seawater'],llm,HITL review and automated QC determined pH data are inaccurate during this period.,llm (pre-ledger),applied,,,,c3408f22f0
 4715,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,abf3cde01b
-4716,RS03AXPS,mask,['salinity_corrected_nitrate'],llm,Freshwater-mode onboard processing produced an invalid L1 nitrate product (qcFlag suspect); the salinity/temperature-corrected L2 nitrate product is unaffected.,llm (pre-ledger),applied,,,Text says L1 nitrate_concentration invalid and L2 salinity_corrected_nitrate unaffected; params inverted. Suggest: mask ['nitrate_concentration'],32848681d4
+4716,RS03AXPS,mask,['nitrate_concentration'],human,Freshwater-mode onboard processing invalidated the L1 nitrate_concentration (qcFlag suspect); the L2 salinity_corrected_nitrate uses CTD T/S and is unaffected.,llm (pre-ledger),applied,2026-12-17,human,,32848681d4
 4773,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,5c8d164c34
 4824,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,00a8c9a5ce
 4852,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,ca97d3035e

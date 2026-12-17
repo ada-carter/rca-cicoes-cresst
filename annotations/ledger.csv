@@ -205,13 +205,13 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6794,CE02SHBP,mask,['ph_total'],llm,Anomalous oxygen phase delay; other parameters incl. pH may be affected.,llm (pre-ledger),applied,,,,3c6ef2e717
 6838,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,c7e7084da7
 6841,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,1d07b9b028
-6919,CE02SHBP,mask,"['corrected_dissolved_oxygen', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity clog; salinity/density bad, DO inherits CTD salinity (overlaps 4889).",claude (in-session review),applied,2026-10-16,,,96fcf97e78
+6919,CE02SHBP,mask,"['corrected_dissolved_oxygen', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity clog; salinity/density bad, DO inherits CTD salinity (overlaps 4889).",claude (in-session review),applied,,,,96fcf97e78
 6925,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,4ab1d4b677
 6931,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,93a636f02e
 6934,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,baf0373008
 6963,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,cb4b4ff4c2
 6969,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,980ce4da51
-6972,CE02SHBP,ignore,,,Not data-affecting.,claude (in-session review),applied,2026-10-16,,,8205d59f70
+6972,CE02SHBP,ignore,,,Not data-affecting.,claude (in-session review),applied,,,,8205d59f70
 6982,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,3c65422420
 90,CE04OSBP,mask,['pco2_seawater'],llm,Calibration values under review; pCO2 suspect.,llm (pre-ledger),applied,,,,084a1a2cb4
 199,CE04OSBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2d762b6c31
@@ -359,11 +359,11 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6805,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,5a11dc71bc
 6816,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,3dccc0b1f7
 6896,CE04OSBP,mask,"['sea_water_practical_salinity', 'sea_water_density', 'corrected_dissolved_oxygen']",llm,Persistent positive salinity drift; salinity/density/DO suspect.,llm (pre-ledger),applied,,,,12743dc0f0
-6929,CE04OSBP,ignore,,,Not data-affecting.,claude (in-session review),applied,2026-10-16,,,a2641db3e9
+6929,CE04OSBP,ignore,,,Not data-affecting.,claude (in-session review),applied,,,,a2641db3e9
 6940,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,30ba75c940
 6962,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,c404d5db60
 6970,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,8fc3b6d8c9
-6978,CE04OSBP,mask,"['corrected_dissolved_oxygen', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity drop/clog from 2026-09-17 (open-ended); salinity/density bad, DO inherits.",claude (in-session review),applied,2026-10-16,,,bf38af66da
+6978,CE04OSBP,mask,"['corrected_dissolved_oxygen', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity drop/clog from 2026-09-17 (open-ended); salinity/density bad, DO inherits.",claude (in-session review),applied,,,,bf38af66da
 17,CE04OSPD,ignore,,,Calibration files corrected; served L2 DO valid per annotation text.,human,applied,2026-10-16,human,,7a5cdd8c56
 1021,CE04OSPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,a600a752ac
 1022,CE04OSPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,c36d3e6760
@@ -423,7 +423,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 1037,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,e4a963d02c
 1038,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,1b91fc50d4
 1039,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,d1e0ba4d58
-1040,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity', 'sea_water_temperature']",llm+inherited,All CTD data this deployment flagged suspect due to flow issues indicating a possible pump failure.,claude (in-session review),applied,2026-10-16,,,14bfa7ec68
+1040,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity', 'sea_water_temperature']",llm+inherited,All CTD data this deployment flagged suspect due to flow issues indicating a possible pump failure.,claude (in-session review),applied,,,,14bfa7ec68
 1041,CE04OSPS,mask,['corrected_dissolved_oxygen'],llm,Oxygen values too high at start of deployment (exceeded 400 umol); annotation names oxygen parameters only.,llm (pre-ledger),applied,,,,d4dc987ad3
 1042,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,a933ed1736
 1043,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,409499982b
@@ -579,7 +579,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 5331,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,d9ebe98b5d
 5390,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,ed5979d70f
 5402,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,4124fb94b8
-5421,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Low DO caused by a short conductivity drop; salinity and density also affected, DO inherits.",claude (in-session review),applied,2026-10-16,,,3e1579b56e
+5421,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Low DO caused by a short conductivity drop; salinity and density also affected, DO inherits.",claude (in-session review),applied,,,,3e1579b56e
 5422,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,5253198efe
 5427,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,605d693ad1
 5435,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,18de001edc
@@ -605,7 +605,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 5815,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,"Borderline: Digi timestamps off; ignore if data undelivered, mask if served with wrong times.",163f646993
 5828,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,6e03864605
 5877,CE04OSPS,mask,['ph_seawater'],llm,HITL review and automated QC determined pH data are inaccurate during this period.,llm (pre-ledger),applied,,,,4efe7440a8
-5881,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,Persistent conductivity drop makes salinity- and density-derived products suspect.,claude (in-session review),applied,2026-10-16,,,0c3fccee7a
+5881,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,Persistent conductivity drop makes salinity- and density-derived products suspect.,claude (in-session review),applied,,,,0c3fccee7a
 5924,CE04OSPS,mask,"['pco2_seawater', 'partial_pressure_co2_ssw', 'xco2_atm']",llm,Annotation states pCO2 data are invalid and out of valid ranges since deployment despite not_operational flag.,llm (pre-ledger),applied,,,,c90f2ad1a6
 5947,CE04OSPS,mask,['ph_seawater'],llm,HITL review found unusually noisy pH data during this period.,llm (pre-ledger),applied,,,,dc222bccb2
 5952,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,ed9e7c37a2
@@ -613,7 +613,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 5984,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,8f84db5bbb
 5996,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,1755308dbc
 6177,CE04OSPS,mask,['pco2_seawater'],llm,Data declared invalid; large ground fault preceding instrument power-down.,llm (pre-ledger),applied,,,,d1e524f903
-6188,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,Conductivity clog; salinity/density per OOI; DO inherits CTD salinity.,claude (in-session review),applied,2026-10-16,,,d7502c2c97
+6188,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,Conductivity clog; salinity/density per OOI; DO inherits CTD salinity.,claude (in-session review),applied,,,,d7502c2c97
 6194,CE04OSPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Conductivity drop (likely clogged cell) makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,d922053685
 6195,CE04OSPS,mask,['ph_seawater'],llm,HITL review found unusually noisy pH data during this period.,llm (pre-ledger),applied,,,,13a002263e
 6216,CE04OSPS,mask,['ph_seawater'],llm,Annotation states pH raw files were unreadable/invalid amid a significant ground fault despite not_operational flag.,llm (pre-ledger),applied,,,,a244de02a2
@@ -623,7 +623,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6279,CE04OSPS,mask,['ph_seawater'],llm,HITL review found unusually noisy pH data during this period.,llm (pre-ledger),applied,,,,13a002263e
 6318,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,91af7313f8
 6340,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,e9b20c92f9
-6395,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,Conductivity clog; salinity/density per OOI; DO inherits CTD salinity.,claude (in-session review),applied,2026-10-16,,,56761aa381
+6395,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,Conductivity clog; salinity/density per OOI; DO inherits CTD salinity.,claude (in-session review),applied,,,,56761aa381
 6396,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,689feec8dd
 6447,CE04OSPS,mask,['ph_seawater'],llm,HITL review found unusually noisy pH data during this period.,llm (pre-ledger),applied,,,,13a002263e
 6541,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,c479d41fa5
@@ -637,13 +637,13 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6742,CE04OSPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Conductivity drop (likely clogged cell) makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,7e8a7a9018
 6807,CE04OSPS,mask,['ph_seawater'],llm,pH data flagged suspect; unusually noisy values.,llm (pre-ledger),applied,,,,dece164ba0
 6839,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,b1499a3680
-6885,CE04OSPS,mask,"['partial_pressure_co2_ssw', 'pco2_seawater', 'xco2_atm']",llm,pCO2 consistently outside valid range; instrument marked failed.,claude (in-session review),applied,2026-10-16,,,d422ecf2fe
+6885,CE04OSPS,mask,"['partial_pressure_co2_ssw', 'pco2_seawater', 'xco2_atm']",llm,pCO2 consistently outside valid range; instrument marked failed.,claude (in-session review),applied,,,,d422ecf2fe
 6888,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,bfa6bc7c1c
-6894,CE04OSPS,mask,['corrected_dissolved_oxygen'],official,Fail-range SBE 43 oxygen; OOI official parameter is corrected_dissolved_oxygen.,claude (in-session review),applied,2026-10-16,,,d9eed97a75
+6894,CE04OSPS,mask,['corrected_dissolved_oxygen'],official,Fail-range SBE 43 oxygen; OOI official parameter is corrected_dissolved_oxygen.,claude (in-session review),applied,,,,d9eed97a75
 6895,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,26fc655573
 6924,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,ec5ae23c4c
-6927,CE04OSPS,ignore,,,Not data-affecting.,claude (in-session review),applied,2026-10-16,,,7a828b99a3
-6928,CE04OSPS,ignore,,,Not data-affecting.,claude (in-session review),applied,2026-10-16,,,0d334de6b4
+6927,CE04OSPS,ignore,,,Not data-affecting.,claude (in-session review),applied,,,,7a828b99a3
+6928,CE04OSPS,ignore,,,Not data-affecting.,claude (in-session review),applied,,,,0d334de6b4
 6930,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,a474ad48ad
 7000,CE04OSPS,mask,"['partial_pressure_co2_ssw', 'pco2_seawater', 'xco2_atm']",llm,HITL suspect: elevated pCO2 outside normal ranges.,claude (in-session review),applied,2026-11-13,human,,8e41307d56
 7003,CE04OSPS,ignore,,,Platform blowdown: real ocean event.,claude (in-session review),applied,2026-11-13,human,,2cfea360aa
@@ -708,22 +708,22 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 1262,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,1dbf4c723e
 1263,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,708454bf65
 1264,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,708454bf65
-1265,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,2026-10-16,,,7ecd498fa4
+1265,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,,,,7ecd498fa4
 1266,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,849ee0284b
-1267,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,2026-10-16,,,7ecd498fa4
+1267,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,,,,7ecd498fa4
 1268,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,7eb529ad9c
-1269,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,2026-10-16,,,7ecd498fa4
-1270,RS01SBPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,09345b49e2
+1269,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,,,,7ecd498fa4
+1270,RS01SBPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,09345b49e2
 1271,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,708454bf65
-1272,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,2026-10-16,,,7ecd498fa4
-1273,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,2026-10-16,,,7ecd498fa4
+1272,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,,,,7ecd498fa4
+1273,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,,,,7ecd498fa4
 1274,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,88ba120c25
-1275,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,2026-10-16,,,7ecd498fa4
+1275,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,,,,7ecd498fa4
 1276,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,0be6202484
 1277,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,708454bf65
-1278,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,2026-10-16,,,7ecd498fa4
+1278,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Lower-than-usual L0 conductivity makes salinity, oxygen, and density products suspect.",claude (in-session review),applied,,,,7ecd498fa4
 1279,RS01SBPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Conductivity drop (likely clogged cell) makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,1b38b09d2a
-1280,RS01SBPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,09345b49e2
+1280,RS01SBPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,09345b49e2
 1281,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,09a0bdc247
 1282,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,7c3de25018
 1283,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,d1ad2b7381
@@ -929,7 +929,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6566,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,6e7be9fe10
 6578,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2bd38e060a
 6608,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,6e7be9fe10
-6610,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,Conductivity clog; salinity/density per OOI; DO inherits CTD salinity.,claude (in-session review),applied,2026-10-16,,,64f05db71b
+6610,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,Conductivity clog; salinity/density per OOI; DO inherits CTD salinity.,claude (in-session review),applied,,,,64f05db71b
 6614,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,5013a57439
 6619,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,bf1f2d3536
 6631,RS01SBPS,mask,"['fluorometric_chlorophyll_a', 'fluorometric_cdom', 'optical_backscatter']",llm,"Repeating pattern of unusually noisy chlorophyll, CDOM, and backscatter data flagged by HITL review.",llm (pre-ledger),applied,,,,e33a69cbfc
@@ -944,10 +944,10 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6831,RS01SBPS,mask,['ph_seawater'],llm,HITL review found unusually noisy pH data during this period.,llm (pre-ledger),applied,,,,ac20486acb
 6837,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,6e7be9fe10
 6853,RS01SBPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Conductivity drop (likely clogged cell) makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,08e0d77aba
-6886,RS01SBPS,mask,"['partial_pressure_co2_ssw', 'pco2_seawater', 'xco2_atm']",llm,pCO2 consistently outside valid range; instrument marked failed.,claude (in-session review),applied,2026-10-16,,,7164ec5c61
+6886,RS01SBPS,mask,"['partial_pressure_co2_ssw', 'pco2_seawater', 'xco2_atm']",llm,pCO2 consistently outside valid range; instrument marked failed.,claude (in-session review),applied,,,,7164ec5c61
 6889,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,18b7a3c9bc
-6911,RS01SBPS,ignore,,,Not data-affecting.,claude (in-session review),applied,2026-10-16,,,004f3f101c
-6918,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity clog 2017-12 to 2018-03; salinity/density bad, DO and nitrate inherit.",claude (in-session review),applied,2026-10-16,,,fba2e67ce5
+6911,RS01SBPS,ignore,,,Not data-affecting.,claude (in-session review),applied,,,,004f3f101c
+6918,RS01SBPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity clog 2017-12 to 2018-03; salinity/density bad, DO and nitrate inherit.",claude (in-session review),applied,,,,fba2e67ce5
 6926,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,6e7be9fe10
 6966,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,7e2cec8d82
 6974,RS01SBPS,ignore,,,"Platform blowdown: real ocean event, not a data-quality problem.",human,applied,2026-10-16,human,,697588338f
@@ -1119,7 +1119,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6615,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,7d7c70ebe3
 6616,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,fd04ba6c6b
 6620,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,6637a06dc8
-6884,RS03AXBS,mask,"['sea_water_practical_salinity', 'sea_water_density', 'corrected_dissolved_oxygen']",llm (text over incomplete official),"Conductivity clog per text; OOI official list names only oxygen variables, so text-based salinity/density/DO kept.",claude (in-session review),applied,2026-10-16,,,76e2f2c29c
+6884,RS03AXBS,mask,"['sea_water_practical_salinity', 'sea_water_density', 'corrected_dissolved_oxygen']",llm (text over incomplete official),"Conductivity clog per text; OOI official list names only oxygen variables, so text-based salinity/density/DO kept.",claude (in-session review),applied,,,,76e2f2c29c
 6920,RS03AXBS,ignore,,,"Offset vs. discrete samples; recoverable with offset table, not masked.",human,applied,2026-10-23,human,,5f66919c16
 6921,RS03AXBS,ignore,,,"Offset vs. discrete samples; recoverable with offset table, not masked.",human,applied,2026-10-23,human,,5f66919c16
 6922,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,bb2ee074fa
@@ -1149,7 +1149,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 5436,RS03AXPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2f670de79b
 5458,RS03AXPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,c4f3cd22c3
 5839,RS03AXPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,6df61ae408
-5882,RS03AXPD,mask,['flntu_x_mmp_cds_fluorometric_chlorophyll_a'],llm,"qcFlag=fail with HITL/automated review finding negative chlorophyll-a and abnormally low backscatter, and the annotation explicitly says to avoid using the data in analyses. Chlorophyll named as in the deep FLNTU stream; its backscatter is not in the products.",claude (in-session review),applied,2026-11-05,,,5224d18fe1
+5882,RS03AXPD,mask,['flntu_x_mmp_cds_fluorometric_chlorophyll_a'],llm,"qcFlag=fail with HITL/automated review finding negative chlorophyll-a and abnormally low backscatter, and the annotation explicitly says to avoid using the data in analyses. Chlorophyll named as in the deep FLNTU stream; its backscatter is not in the products.",claude (in-session review),applied,,,,5224d18fe1
 5954,RS03AXPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,31ab2f0ae2
 5977,RS03AXPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,8ab301e6a9
 5993,RS03AXPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,18a810efde
@@ -1186,23 +1186,23 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 1315,RS03AXPS,mask,['ph_seawater'],llm,Unusually low L0 conductivity from the co-located CTD makes pH suspect (qcFlag suspect).,llm (pre-ledger),applied,,,"PHSEN flagged only for CTD conductivity; PHSEN pH salinity-insensitive, not inherited per repo policy. Suggest: ignore",593fbeec8c
 1316,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,48425632be
 1317,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,602418767c
-1318,RS03AXPS,mask,['salinity_corrected_nitrate'],official,Low CTD conductivity; OOI official parameters list salinity-corrected nitrate only.,claude (in-session review),applied,2026-10-16,,,8ccddc059e
+1318,RS03AXPS,mask,['salinity_corrected_nitrate'],official,Low CTD conductivity; OOI official parameters list salinity-corrected nitrate only.,claude (in-session review),applied,,,,8ccddc059e
 1319,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,d7f570d572
 1320,RS03AXPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Unusually/abruptly low conductivity makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,d1abc40816
 1321,RS03AXPS,mask,['ph_seawater'],llm,pH L2 product uses co-located CTD salinity; abruptly low conductivity makes ph_seawater suspect (per HITL annotation).,llm (pre-ledger),applied,,,"PHSEN flagged only for CTD conductivity; PHSEN pH salinity-insensitive, not inherited per repo policy. Suggest: ignore",55d3ed7863
-1322,RS03AXPS,mask,['optical_backscatter'],official,Low CTD conductivity; OOI official parameters list backscatter only (salinity enters the seawater-scattering correction).,claude (in-session review),applied,2026-10-16,,Flagged only for CTD conductivity; backscatter is salinity-insensitive per repo policy (SALINITY_INSENSITIVE). Suggest: ignore,7052d26a42
+1322,RS03AXPS,mask,['optical_backscatter'],official,Low CTD conductivity; OOI official parameters list backscatter only (salinity enters the seawater-scattering correction).,claude (in-session review),applied,,,Flagged only for CTD conductivity; backscatter is salinity-insensitive per repo policy (SALINITY_INSENSITIVE). Suggest: ignore,7052d26a42
 1323,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,522dc1efda
 1324,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,522dc1efda
 1325,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,522dc1efda
 1326,RS03AXPS,mask,['ph_seawater'],llm,Unusually low L0 conductivity from the co-located CTD makes pH suspect (qcFlag suspect).,llm (pre-ledger),applied,,,"PHSEN flagged only for CTD conductivity; PHSEN pH salinity-insensitive, not inherited per repo policy. Suggest: ignore",593fbeec8c
 1327,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,48425632be
 1328,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,602418767c
-1329,RS03AXPS,mask,['salinity_corrected_nitrate'],official,Low CTD conductivity; OOI official parameters list salinity-corrected nitrate only.,claude (in-session review),applied,2026-10-16,,,8ccddc059e
+1329,RS03AXPS,mask,['salinity_corrected_nitrate'],official,Low CTD conductivity; OOI official parameters list salinity-corrected nitrate only.,claude (in-session review),applied,,,,8ccddc059e
 1330,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,bc201b2c23
 1331,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,8c1e283915
 1332,RS03AXPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Unusually/abruptly low conductivity makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,d1abc40816
 1333,RS03AXPS,mask,['ph_seawater'],llm,pH L2 product uses co-located CTD salinity; abruptly low conductivity makes ph_seawater suspect (per HITL annotation).,llm (pre-ledger),applied,,,"PHSEN flagged only for CTD conductivity; PHSEN pH salinity-insensitive, not inherited per repo policy. Suggest: ignore",55d3ed7863
-1334,RS03AXPS,mask,['optical_backscatter'],official,Low CTD conductivity; OOI official parameters list backscatter only (salinity enters the seawater-scattering correction).,claude (in-session review),applied,2026-10-16,,Flagged only for CTD conductivity; backscatter is salinity-insensitive per repo policy (SALINITY_INSENSITIVE). Suggest: ignore,7052d26a42
+1334,RS03AXPS,mask,['optical_backscatter'],official,Low CTD conductivity; OOI official parameters list backscatter only (salinity enters the seawater-scattering correction).,claude (in-session review),applied,,,Flagged only for CTD conductivity; backscatter is salinity-insensitive per repo policy (SALINITY_INSENSITIVE). Suggest: ignore,7052d26a42
 1335,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,0ed8d721dc
 1336,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,e60b8e4784
 1337,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,ffd90041ff
@@ -1211,24 +1211,24 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 1340,RS03AXPS,mask,['ph_seawater'],llm,Unusually low L0 conductivity from the co-located CTD makes pH suspect (qcFlag suspect).,llm (pre-ledger),applied,,,"PHSEN flagged only for CTD conductivity; PHSEN pH salinity-insensitive, not inherited per repo policy. Suggest: ignore",593fbeec8c
 1341,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,48425632be
 1342,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,602418767c
-1343,RS03AXPS,mask,['salinity_corrected_nitrate'],official,Low CTD conductivity; OOI official parameters list salinity-corrected nitrate only.,claude (in-session review),applied,2026-10-16,,,8ccddc059e
+1343,RS03AXPS,mask,['salinity_corrected_nitrate'],official,Low CTD conductivity; OOI official parameters list salinity-corrected nitrate only.,claude (in-session review),applied,,,,8ccddc059e
 1344,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,7c2f6aa25d
 1345,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,fb5541316d
 1346,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,a0f03835b2
 1347,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,62c1682211
 1349,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,3d07b0f43f
-1350,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,2c2300662f
-1351,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Low L0 conductivity; OOI official parameters include salinity, density and DO.",claude (in-session review),applied,2026-10-16,,,07d52c0b77
-1352,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Low L0 conductivity; OOI official parameters include salinity, density and DO.",claude (in-session review),applied,2026-10-16,,,07d52c0b77
-1353,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,2c2300662f
-1354,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,2c2300662f
-1355,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,2c2300662f
-1356,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,2c2300662f
-1357,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,2c2300662f
-1358,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,2c2300662f
-1359,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Low L0 conductivity; OOI official parameters include salinity, density and DO.",claude (in-session review),applied,2026-10-16,,,07d52c0b77
-1360,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,2c2300662f
-1361,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,2026-10-16,,,2c2300662f
+1350,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,2c2300662f
+1351,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Low L0 conductivity; OOI official parameters include salinity, density and DO.",claude (in-session review),applied,,,,07d52c0b77
+1352,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Low L0 conductivity; OOI official parameters include salinity, density and DO.",claude (in-session review),applied,,,,07d52c0b77
+1353,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,2c2300662f
+1354,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,2c2300662f
+1355,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,2c2300662f
+1356,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,2c2300662f
+1357,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,2c2300662f
+1358,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,2c2300662f
+1359,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Low L0 conductivity; OOI official parameters include salinity, density and DO.",claude (in-session review),applied,,,,07d52c0b77
+1360,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,2c2300662f
+1361,RS03AXPS,mask,['corrected_dissolved_oxygen'],official,"Low DO values; OOI official parameters list DO only, so T/S/density not masked.",claude (in-session review),applied,,,,2c2300662f
 2366,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,0a2dd30ddd
 2472,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,6fd5513690
 2477,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,de5fb70e69
@@ -1418,18 +1418,18 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6796,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,f3f4b3f52e
 6842,RS03AXPS,ignore,,,"Platform blowdown: real ocean event, not a data-quality problem.",human,applied,2026-10-16,human,,666b11bd51
 6843,RS03AXPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Unusually/abruptly low conductivity makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,83b46ec06c
-6887,RS03AXPS,mask,"['partial_pressure_co2_ssw', 'pco2_seawater', 'xco2_atm']",llm,pCO2 consistently outside valid range; instrument marked failed.,claude (in-session review),applied,2026-10-16,,"Open-ended, still open in the 2026-11-12 harvest; would mask the next deployment. Re-harvest or ask OOI to close.",21a3998dc8
+6887,RS03AXPS,mask,"['partial_pressure_co2_ssw', 'pco2_seawater', 'xco2_atm']",llm,pCO2 consistently outside valid range; instrument marked failed.,claude (in-session review),applied,,,"Open-ended, still open in the 2026-11-12 harvest; would mask the next deployment. Re-harvest or ask OOI to close.",21a3998dc8
 6890,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,0070df4d7f
-6893,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity drop/clog; salinity/density bad, DO and nitrate inherit.",claude (in-session review),applied,2026-10-16,,,f5b60d121a
-6913,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity drop/clog on PC CTD; salinity/density bad, DO inherits.",claude (in-session review),applied,2026-10-16,,,83b46ec06c
-6939,RS03AXPS,ignore,,,Not data-affecting.,claude (in-session review),applied,2026-10-16,,,fab2f4b408
-6950,RS03AXPS,ignore,,,Not data-affecting.,claude (in-session review),applied,2026-10-16,,,de5d421752
+6893,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity drop/clog; salinity/density bad, DO and nitrate inherit.",claude (in-session review),applied,,,,f5b60d121a
+6913,RS03AXPS,mask,"['corrected_dissolved_oxygen', 'sea_water_density', 'sea_water_practical_salinity']",official+inherited,"Conductivity drop/clog on PC CTD; salinity/density bad, DO inherits.",claude (in-session review),applied,,,,83b46ec06c
+6939,RS03AXPS,ignore,,,Not data-affecting.,claude (in-session review),applied,,,,fab2f4b408
+6950,RS03AXPS,ignore,,,Not data-affecting.,claude (in-session review),applied,,,,de5d421752
 6955,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,0fcabea674
 6967,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,1fc0417e4a
 6968,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,48e512c4d8
 6973,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,c062deee48
-6979,RS03AXPS,mask,['ph_seawater'],llm,"Noisy pH (suspect), open-ended.",claude (in-session review),applied,2026-10-16,,,a19af5527f
-6980,RS03AXPS,mask,"['nitrate_concentration', 'salinity_corrected_nitrate']",llm,"Nitrate lamp error; instrument stops mid-profile (suspect), open-ended.",claude (in-session review),applied,2026-10-16,,"Lamp error truncates profiles (missing data), collected values not described as bad; open-ended too. Suggest: ignore",1f36a55cdd
+6979,RS03AXPS,mask,['ph_seawater'],llm,"Noisy pH (suspect), open-ended.",claude (in-session review),applied,,,,a19af5527f
+6980,RS03AXPS,mask,"['nitrate_concentration', 'salinity_corrected_nitrate']",llm,"Nitrate lamp error; instrument stops mid-profile (suspect), open-ended.",claude (in-session review),applied,,,"Lamp error truncates profiles (missing data), collected values not described as bad; open-ended too. Suggest: ignore",1f36a55cdd
 6996,RS03AXPS,ignore,,,"Not operational: missing data, not bad data.",claude (in-session review),applied,2026-11-13,human,,ea4504a286
 6997,RS03AXPS,ignore,,,"Not operational: missing data, not bad data.",claude (in-session review),applied,2026-11-13,human,,b0bd7e0e1f
 6998,RS03AXPS,ignore,,,"Not operational: missing data, not bad data.",claude (in-session review),applied,2026-11-13,human,,8f44f79c8e

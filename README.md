@@ -290,7 +290,7 @@ Each row is one decision about one OOI annotation. To read the annotation itself
 | `rationale` | One sentence explaining the decision. The first thing a reviewer reads. | free text | Yes |
 | `decided_by` | Who made the initial assessment. Review doesn't change it, so each row keeps its LLM or rule label next to the reviewed decision (the pair an LLM benchmark compares). | `human`, `rule` (instrument not in any product), `llm:<model>` (`curate-annotations`), `claude (in-session review)`, `llm (pre-ledger)` (made before 2026-10-16) | Only for a decision a person makes from scratch |
 | `status` | Whether the pipelines apply the row. | `proposed`: waiting for review, not applied<br>`applied`: applied. Not a human sign-off; that is `reviewed_by` | Yes, to approve |
-| `reviewed_at` | Date the decision was last checked by a person or review session. | `YYYY-MM-DD`; empty if never reviewed | Yes, set to today |
+| `reviewed_at` | Date a person last reviewed the decision; set with `reviewed_by`. | `YYYY-MM-DD`; empty if no person has reviewed it | Yes, set to today |
 | `reviewed_by` | Whether a person has confirmed or changed the row. | `human`, or empty if not yet | Yes, set to `human` when you review |
 | `flag` | A borderline judgement worth a person's look, in a few words. The review app sorts flagged rows first. | free text, or empty | Clear it when you review; add one when you're unsure |
 | `content_hash` | Fingerprint of OOI's annotation (text, qcFlag, parameters, refdes) at the time of the decision. If OOI edits the annotation, the fingerprint stops matching and the row comes back for review. It fingerprints OOI's annotation, not your decision. | 10 hex characters | Never |
@@ -317,7 +317,7 @@ By hand, in a spreadsheet or text editor:
 5. Check: `curate-annotations --all` reports 0 annotations needing a decision, and a `--qaqc-filter hitl` run logs no ledger warnings.
 6. Commit through a PR. The diff shows exactly which decisions changed.
 
-With an LLM (e.g. Claude Code), point it at the rows and at `CLAUDE.md`, which holds the decision rules. For example: *"Review the `proposed` rows in annotations/ledger.csv. For each, read the annotation text, apply the rules in CLAUDE.md, and fill in `decision`, `parameters_affected`, `parameters_source` and `rationale`. Put a short reason in `flag` for any borderline call. Leave `status` as `proposed` and `reviewed_by` empty for me."* Keep approval with a person.
+With an LLM (e.g. Claude Code), point it at the rows and at `CLAUDE.md`, which holds the decision rules. For example: *"Review the `proposed` rows in annotations/ledger.csv. For each, read the annotation text, apply the rules in CLAUDE.md, and fill in `decision`, `parameters_affected`, `parameters_source` and `rationale`. Put a short reason in `flag` for any borderline call. Leave `status` as `proposed` and `reviewed_by` and `reviewed_at` empty for me."* Keep approval with a person.
 
 ### Before every product build
 

@@ -1,6 +1,6 @@
 id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,status,reviewed_at,reviewed_by,flag,content_hash
 91,CE02SHBP,mask,['pco2_seawater'],llm,Incorrect calibration values under investigation; pCO2 suspect.,llm (pre-ledger),applied,,,,118741e891
-201,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,5ee344edbf
+201,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,2026-12-17,human,,5ee344edbf
 268,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,c5158f77ba
 330,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,c4d1e04a31
 941,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,8903927287

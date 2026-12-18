@@ -131,6 +131,8 @@ def app() -> None:
 
     any_flagged = (df["flag"] != "").any()  # flag column and filter only while some rows carry one
     with st.sidebar:
+        ids = st.text_input("Annotation ids", placeholder="1040, 1063",
+                            help="Show only these ids; other filters are ignored.").replace(",", " ").split()
         unreviewed = st.toggle("Not yet reviewed by a person", value=True)
         flagged = any_flagged and st.toggle("Flagged only", help="Borderline judgements; they also sort to the top.")
         status = st.segmented_control("Status", ["proposed", "applied", "all"], default="all", required=True)
@@ -152,6 +154,8 @@ def app() -> None:
         keep &= df["reviewed_by"] != "human"
     if flagged:
         keep &= df["flag"] != ""
+    if ids:
+        keep = df["id"].isin(ids)
     view = df[keep]
     sites = read_sites()
     view = view.assign(neptunea=view.apply(neptunea_link, axis=1, sites=sites, served=served_variables()) if len(view) else None, approve=False, _unflagged=view["flag"] == "", _id=view["id"].astype(int))

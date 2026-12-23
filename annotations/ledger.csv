@@ -35,7 +35,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 970,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,aaf30598ae
 1482,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,837171a0c8
 1548,CE02SHBP,mask,"['sea_water_practical_salinity', 'sea_water_density', 'corrected_dissolved_oxygen']",llm,"Conductivity drop/clog makes conductivity-derived salinity, density, and DO suspect.",llm (pre-ledger),applied,,,,d2bc17a448
-1817,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,ddbfdae1aa
+1817,CE02SHBP,ignore,,,"Gap in the optode's own stream only; product oxygen comes from the CTD stream (CTDBPN106), which OOI says has the data.",claude (in-session review),applied,,,,ddbfdae1aa
 2333,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,1162ba6de6
 2354,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,c7e29ff84c
 2471,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,80679194e9
@@ -97,20 +97,20 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 3829,CE02SHBP,mask,['pco2_seawater'],llm,HITL review and automated QC determined data are inaccurate during this period.,llm (pre-ledger),applied,,,,57ddbdf586
 3830,CE02SHBP,mask,['pco2_seawater'],llm,HITL review and automated QC determined data are inaccurate during this period.,llm (pre-ledger),applied,,,,57ddbdf586
 4229,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,52709c0745
-4326,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,8f544f9943
-4342,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,200eed7ede
+4326,CE02SHBP,superseded,,,Duplicate of CTD annotation 201 (same node and window); decided there.,claude (in-session review),applied,,,,8f544f9943
+4342,CE02SHBP,superseded,,,Duplicate of CTD annotation 4352 (same node and window); decided there.,claude (in-session review),applied,,,,200eed7ede
 4352,CE02SHBP,superseded,,,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,aada7ec6f9
 4387,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,071fac4a11
 4388,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,502fe488ea
 4538,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,7d7320aad6
 4551,CE02SHBP,mask,['corrected_dissolved_oxygen'],llm,Both onboard and phase-derived oxygen incorrect; do not use.,llm (pre-ledger),applied,,,,ac4e9a1b04
 4552,CE02SHBP,mask,['corrected_dissolved_oxygen'],llm,Both onboard and phase-derived oxygen incorrect; do not use.,llm (pre-ledger),applied,,,,ac4e9a1b04
-4553,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,43147a293f
-4554,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,43147a293f
-4606,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,e37afd3705
+4553,CE02SHBP,superseded,,,Duplicate of CTD annotation 4552 (same node and window); decided there.,claude (in-session review),applied,,,,43147a293f
+4554,CE02SHBP,superseded,,,Duplicate of CTD annotation 4551 (same node and window); decided there.,claude (in-session review),applied,,,,43147a293f
+4606,CE02SHBP,superseded,,,Duplicate of CTD annotation 4607 (same node and window); decided there.,claude (in-session review),applied,,,,e37afd3705
 4607,CE02SHBP,ignore,,,Only the analog phase DO is suspect; onboard DO substituted by adjustments.csv row 8.,llm (pre-ledger),applied,2026-11-13,human,,5ae5bba1a7
 4618,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,0550a9f21c
-4619,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,e6d3162c7b
+4619,CE02SHBP,superseded,,,Duplicate of CTD annotation 4618 (same node and window); decided there.,claude (in-session review),applied,,,,e6d3162c7b
 4622,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,23642c03cb
 4701,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,e23ea7f1f3
 4721,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,c21dbf8c01
@@ -199,7 +199,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6604,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,5cf371e54a
 6624,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,d24dd53798
 6633,CE02SHBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,e9d1234307
-6634,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,51b6ca7a33
+6634,CE02SHBP,superseded,,,Duplicate of CTD annotation 6633 (same node and window); decided there.,claude (in-session review),applied,,,,51b6ca7a33
 6758,CE02SHBP,ignore,,,Not a product instrument.,rule,applied,,,,e19b366b8c
 6793,CE02SHBP,mask,['ph_total'],llm,Anomalous oxygen phase delay; other parameters incl. pH may be affected.,llm (pre-ledger),applied,,,,3c6ef2e717
 6794,CE02SHBP,mask,['ph_total'],llm,Anomalous oxygen phase delay; other parameters incl. pH may be affected.,llm (pre-ledger),applied,,,,3c6ef2e717
@@ -300,8 +300,8 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 3871,CE04OSBP,mask,['ph_seawater'],llm,HITL review and automated QC determined data are inaccurate during this period.,llm (pre-ledger),applied,,,,15f01ccca4
 3872,CE04OSBP,mask,['ph_seawater'],llm,HITL review and automated QC determined data are inaccurate during this period.,llm (pre-ledger),applied,,,,15f01ccca4
 4230,CE04OSBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,72bb2bbe29
-4327,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,5e17f6f789
-4343,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,af69e083a0
+4327,CE04OSBP,superseded,,,Duplicate of CTD annotation 199 (same node and window); decided there.,claude (in-session review),applied,,,,5e17f6f789
+4343,CE04OSBP,superseded,,,Duplicate of CTD annotation 4353 (same node and window); decided there.,claude (in-session review),applied,,,,af69e083a0
 4353,CE04OSBP,superseded,,,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,4b162ba808
 4539,CE04OSBP,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,92d4fc4568
 4556,CE04OSBP,ignore,,,Not a product instrument.,rule,applied,,,,3812adcbea
@@ -535,7 +535,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4135,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,322b4879d0
 4211,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,49a4f07c50
 4231,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,8bf628bd71
-4325,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,2eb5d6bba3
+4325,CE04OSPS,ignore,,,Vendor calibration error since corrected; OOI now serves good O2.,claude (in-session review),applied,,,,2eb5d6bba3
 4341,CE04OSPS,superseded,,,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,abc4e1a2af
 4348,CE04OSPS,superseded,,,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,349747291e
 4393,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,a944d01717
@@ -554,7 +554,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4713,CE04OSPS,mask,['ph_seawater'],llm,HITL review and automated QC determined pH data are inaccurate during this period.,llm (pre-ledger),applied,,,,92e529c82e
 4714,CE04OSPS,mask,['ph_seawater'],llm,HITL review and automated QC determined pH data are inaccurate during this period.,llm (pre-ledger),applied,,,,92e529c82e
 4719,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,e03a59cf39
-4720,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,12fc5ff2b6
+4720,CE04OSPS,superseded,,,Duplicate of CTD annotation 4719 (same node and window); decided there.,claude (in-session review),applied,,,,12fc5ff2b6
 4766,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,5eaa44d651
 4816,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,1bd11120d9
 4827,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,785ccc9218
@@ -580,7 +580,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 5390,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,ed5979d70f
 5402,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,4124fb94b8
 5421,CE04OSPS,mask,"['corrected_dissolved_oxygen', 'salinity_corrected_nitrate', 'sea_water_density', 'sea_water_practical_salinity']",llm+inherited,"Low DO caused by a short conductivity drop; salinity and density also affected, DO inherits.",claude (in-session review),applied,,,,3e1579b56e
-5422,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,5253198efe
+5422,CE04OSPS,superseded,,,Duplicate of CTD annotation 5421 (same node and window); decided there.,claude (in-session review),applied,,,,5253198efe
 5427,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,605d693ad1
 5435,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,18de001edc
 5480,CE04OSPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,f352925167
@@ -640,7 +640,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6885,CE04OSPS,mask,"['partial_pressure_co2_ssw', 'pco2_seawater', 'xco2_atm']",llm,pCO2 consistently outside valid range; instrument marked failed.,claude (in-session review),applied,,,,d422ecf2fe
 6888,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,bfa6bc7c1c
 6894,CE04OSPS,mask,['corrected_dissolved_oxygen'],official,Fail-range SBE 43 oxygen; OOI official parameter is corrected_dissolved_oxygen.,claude (in-session review),applied,,,,d9eed97a75
-6895,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,26fc655573
+6895,CE04OSPS,superseded,,,Duplicate of CTD annotation 6894 (same node and window); decided there.,claude (in-session review),applied,,,,26fc655573
 6924,CE04OSPS,ignore,,,Not a product instrument.,rule,applied,,,,ec5ae23c4c
 6927,CE04OSPS,ignore,,,Not data-affecting.,claude (in-session review),applied,,,,7a828b99a3
 6928,CE04OSPS,ignore,,,Not data-affecting.,claude (in-session review),applied,,,,0d334de6b4
@@ -743,7 +743,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 2359,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,c93e5488d3
 2440,RS01SBPS,mask,"['salinity_corrected_nitrate', 'nitrate_concentration']",llm,Instrument missed a profile and returned unusable data until rebooted (qcFlag fail).,llm (pre-ledger),applied,,,,c0e1bad787
 2443,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,faecd5338f
-2444,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,57f9761e11
+2444,RS01SBPS,superseded,,,Duplicate of CTD annotation 2443 (same node and window); decided there.,claude (in-session review),applied,,,,57f9761e11
 2512,RS01SBPS,ignore,,,"Platform blowdown: real ocean event, not a data-quality problem.",human,applied,2026-10-16,human,,4a3aeca9de
 2513,RS01SBPS,ignore,,,"Platform blowdown: real ocean event, not a data-quality problem.",human,applied,2026-10-16,human,,bbdbd2907e
 2514,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,28a85f4af0
@@ -761,7 +761,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 3357,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,087ac58c24
 3358,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,4b882b1bda
 3399,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,1969e0b4d8
-3400,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,9e1487dbab
+3400,RS01SBPS,superseded,,,Duplicate of CTD annotation 3399 (same node and window); decided there.,claude (in-session review),applied,,,,9e1487dbab
 3773,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,f8e4c66a88
 3774,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,d4e9231534
 3934,RS01SBPS,mask,['ph_seawater'],llm,HITL review and automated QC determined pH data are inaccurate during this period.,llm (pre-ledger),applied,,,,7dc96dfbe4
@@ -819,7 +819,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 3986,RS01SBPS,mask,"['pco2_seawater', 'partial_pressure_co2_ssw', 'xco2_atm']",llm,HITL review flagged the data as inaccurate (qcFlag fail) and advises against use in analysis.,llm (pre-ledger),applied,,,,51222ab1fa
 4110,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,1984510c80
 4227,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,963961595a
-4329,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,68f10323c8
+4329,RS01SBPS,ignore,,,Vendor calibration error since corrected; OOI now serves good O2.,claude (in-session review),applied,,,,68f10323c8
 4345,RS01SBPS,superseded,,,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,bda87d97dd
 4350,RS01SBPS,superseded,,,Optode DAC firmware bug injected noise into the phase-derived DO; corrected_dissolved_oxygen is the phase-derived product (verified ~7x noisier than onboard DO within this window).,llm (pre-ledger),applied,,,,17fa7b51f5
 4389,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,eb093d00a4
@@ -836,7 +836,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4596,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,6a5245164e
 4620,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,b407e258c4
 4675,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,7ee09d96a0
-4676,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,fc7c0bb0c1
+4676,RS01SBPS,superseded,,,Duplicate of CTD annotation 4675 (same node and window); decided there.,claude (in-session review),applied,,,,fc7c0bb0c1
 4732,RS01SBPS,mask,"['sea_water_practical_salinity', 'corrected_dissolved_oxygen', 'sea_water_density']",llm,"Conductivity drop (likely clogged cell) makes conductivity-derived salinity, density, and salinity-corrected DO suspect.",llm (pre-ledger),applied,,,,a8b6540cda
 4762,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,46e67bac5d
 4812,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2b1fdd11df
@@ -869,7 +869,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 5554,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,9ae686ea56
 5568,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,7f17c8dbdc
 5570,RS01SBPS,mask,['corrected_dissolved_oxygen'],llm,HITL review flagged the oxygen data as inaccurate (qcFlag fail) during this period.,llm (pre-ledger),applied,,,,0032851d63
-5571,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,3a2ee56659
+5571,RS01SBPS,superseded,,,Duplicate of CTD annotation 5570 (same node and window); decided there.,claude (in-session review),applied,,,,3a2ee56659
 5625,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,4893b9f63b
 5626,RS01SBPS,ignore,,,Not a product instrument.,rule,applied,,,,8d70f90fa2
 5627,RS01SBPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,4009c818b6
@@ -1003,8 +1003,8 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 3311,RS01SLBS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,ace474f711
 3366,RS01SLBS,ignore,,,Not a product instrument.,rule,applied,,,,bb5c6ab1d2
 4226,RS01SLBS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2dafda880e
-4328,RS01SLBS,ignore,,,Not a product instrument.,rule,applied,,,,db3ca836e5
-4344,RS01SLBS,ignore,,,Not a product instrument.,rule,applied,,,,efd87e31e4
+4328,RS01SLBS,ignore,,,Vendor calibration error since corrected; OOI now serves good O2.,claude (in-session review),applied,,,,db3ca836e5
+4344,RS01SLBS,superseded,,,Duplicate of CTD annotation 4349 (same node and window); decided there.,claude (in-session review),applied,,,,efd87e31e4
 4349,RS01SLBS,superseded,,,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,6b9310214a
 4394,RS01SLBS,ignore,,,Not a product instrument.,rule,applied,,,,7e254aa65a
 4536,RS01SLBS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2ab24002d0
@@ -1090,8 +1090,8 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 4233,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,a1cb51fdfa
 4240,RS03AXBS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,329dcf008a
 4323,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,3eb0652d73
-4324,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,231cbe7caf
-4340,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,fe65d589cb
+4324,RS03AXBS,ignore,,,Vendor calibration error since corrected; OOI now serves good O2.,claude (in-session review),applied,,,,231cbe7caf
+4340,RS03AXBS,superseded,,,Duplicate of CTD annotation 4347 (same node and window); decided there.,claude (in-session review),applied,,,,fe65d589cb
 4347,RS03AXBS,superseded,,,Optode DAC firmware noise in phase-derived DO; onboard product spliced in (see config/adjustments.csv).,llm (pre-ledger),applied,,,,82e040bfaf
 4437,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,eb23d45126
 4548,RS03AXBS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,6735ee1417
@@ -1122,8 +1122,8 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6884,RS03AXBS,mask,"['sea_water_practical_salinity', 'sea_water_density', 'corrected_dissolved_oxygen']",llm (text over incomplete official),"Conductivity clog per text; OOI official list names only oxygen variables, so text-based salinity/density/DO kept.",claude (in-session review),applied,,,,76e2f2c29c
 6920,RS03AXBS,ignore,,,"Offset vs. discrete samples; recoverable with offset table, not masked.",human,applied,2026-10-23,human,,5f66919c16
 6921,RS03AXBS,ignore,,,"Offset vs. discrete samples; recoverable with offset table, not masked.",human,applied,2026-10-23,human,,5f66919c16
-6922,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,bb2ee074fa
-6923,RS03AXBS,ignore,,,Not a product instrument.,rule,applied,,,,bb2ee074fa
+6922,RS03AXBS,superseded,,,Duplicate of CTD annotation 6921 (same node and window); decided there.,claude (in-session review),applied,,,,bb2ee074fa
+6923,RS03AXBS,superseded,,,Duplicate of CTD annotation 6920 (same node and window); decided there.,claude (in-session review),applied,,,,bb2ee074fa
 1177,RS03AXPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,69ce70ee03
 1178,RS03AXPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,69ce70ee03
 1179,RS03AXPD,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,69ce70ee03
@@ -1316,7 +1316,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 5344,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,852cd1726e
 5345,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2c92f7623f
 5346,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,2a267f252a
-5375,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,9e21df382d
+5375,RS03AXPS,superseded,,,Duplicate of CTD annotation 5376 (same node and window); decided there.,claude (in-session review),applied,,,,9e21df382d
 5376,RS03AXPS,mask,['corrected_dissolved_oxygen'],llm,Oxygen values rose to unrealistic levels after a power outage and are flagged suspect pending investigation.,llm (pre-ledger),applied,,,,ebac039142
 5397,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,164c2c1868
 5409,RS03AXPS,mask,['corrected_dissolved_oxygen'],llm,The oxygen sensor appears to have failed (values maxed out then flatlined at negatives); data are suspect.,llm (pre-ledger),applied,,,,b9b54be81e
@@ -1395,7 +1395,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6344,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,0016d33ee5
 6346,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,4eea7c224f
 6424,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,1a9f62718f
-6425,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,7ed82219ff
+6425,RS03AXPS,superseded,,,Duplicate of CTD annotation 6424 (same node and window); decided there.,claude (in-session review),applied,,,,7ed82219ff
 6449,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,a2a16c14b5
 6542,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,1c6ce766a5
 6546,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,89c5e163e1
@@ -1409,7 +1409,7 @@ id,subsite,decision,parameters_affected,parameters_source,rationale,decided_by,s
 6629,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,80594a74fd
 6632,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,89c5e163e1
 6636,RS03AXPS,ignore,,,"Offset vs. discrete samples/calibration cast; correctable, not masked.",human,applied,2026-10-23,human,,0b0115f2a0
-6637,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,2cc3cc458f
+6637,RS03AXPS,superseded,,,Duplicate of CTD annotation 6636 (same node and window); decided there.,claude (in-session review),applied,,,,2cc3cc458f
 6737,RS03AXPS,ignore,,,Not data-affecting (pre-ledger curation).,llm (pre-ledger),applied,,,,7d30d7ef61
 6740,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,89c5e163e1
 6743,RS03AXPS,ignore,,,Not a product instrument.,rule,applied,,,,89c5e163e1

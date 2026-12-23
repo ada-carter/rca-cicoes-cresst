@@ -145,11 +145,25 @@ def classify_annotation(client, row: pd.Series, default_params: list[str], offic
     return next(b for b in response.content if b.type == "tool_use").input
 
 
-def propose(client, row: pd.Series, netcdf_names: dict[int, str]) -> dict:
+def ctd_twin(row: pd.Series, raw: pd.DataFrame) -> int | None:
+    """The CTD annotation OOI files alongside an oxygen-sensor annotation: same node and window."""
+    same = raw[(raw["subsite"] == row["subsite"]) & (raw["node"] == row["node"])
+               & (raw["beginDT"] == row["beginDT"]) & (raw["endDT"].fillna("") == ("" if pd.isna(row["endDT"]) else row["endDT"]))
+               & raw["sensor"].astype(str).str.contains("-CTD")]
+    return None if same.empty else int(same["id"].iloc[0])
+
+
+def propose(client, row: pd.Series, netcdf_names: dict[int, str], raw: pd.DataFrame) -> dict:
     """One proposed ledger row for a harvested annotation."""
     base = {"id": row["id"], "subsite": row["subsite"], "content_hash": content_hash(row), "reviewed_at": "",
             "reviewed_by": "", "flag": ""}
     refdes = f"{row['subsite']}-{row['node']}-{row['sensor']}"
+    # outside deep profilers, product oxygen comes from the CTD stream, so the CTD twin carries the decision
+    if (refdes not in PRODUCT_REFDES and str(row["sensor"]).split("-")[-1][:5] in ("DOSTA", "DOFST")
+            and (twin := ctd_twin(row, raw)) is not None):
+        return {**base, "decision": "superseded", "parameters_affected": "", "parameters_source": "",
+                "rationale": f"Duplicate of CTD annotation {twin} (same node and window); decided there.",
+                "decided_by": "rule", "status": "applied"}
     if pd.notna(row["sensor"]) and refdes not in PRODUCT_REFDES:
         return {**base, "decision": "ignore", "parameters_affected": "", "parameters_source": "",
                 "rationale": "Not a product instrument.", "decided_by": "rule", "status": "applied"}
@@ -195,7 +209,7 @@ def main(subsites: tuple[str, ...], curate_all: bool, annotations_dir: str) -> N
 
     rows = []
     for _, row in needs_review.iterrows():
-        proposal = propose(client, row, netcdf_names)
+        proposal = propose(client, row, netcdf_names, raw)
         if row["id"] in ledger.index:
             proposal["rationale"] = (f"OOI edited annotation; previous decision {ledger.at[row['id'], 'decision']}. "
                                      + proposal["rationale"])
